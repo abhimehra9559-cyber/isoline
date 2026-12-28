@@ -50,7 +50,7 @@ The new research commands below are in the **0.10.0 preview**. Install from this
 | **Reverse DCF** | `isoline reverse AAPL` shows the cash flow growth implied by the quote. Try a different price with `--price` (unreleased) |
 | **Integrations** | Python SDK, Power BI export, optional MCP server for AI coding tools |
 | **Honest data** | Missing inputs show `n/a` with a note, never a zero. Yahoo Finance first, SEC EDGAR fallback for US tickers |
-| **Secure by default** | Self-contained reports with a strict CSP, spreadsheet formula-injection protection, validated inputs everywhere (CLI, SDK, MCP), no network calls from exporters; see [SECURITY.md](SECURITY.md) |
+| **Secure by default** | Self-contained reports with a strict CSP, spreadsheet formula-injection protection, validated inputs everywhere (CLI, SDK, MCP), no network calls from exporters; see [SECURITY.md](https://github.com/shubhwade/isoline/blob/main/SECURITY.md) |
 
 > **Formerly Telmus.** Isoline is the new name of the `telmus` project. `pip install -U telmus`
 > installs this package and keeps the old command working. Earlier `telmus` releases and their
@@ -63,6 +63,12 @@ Works on Windows 10/11, macOS and Linux with **Python 3.10 or newer**.
 ```bash
 pip install isoline            # or, keeping it isolated:  pipx install isoline
 isoline --version
+```
+
+To try it without installing anything permanently, run it with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx isoline scan AAPL --no-report
 ```
 
 Optional MCP server for Claude Desktop, Cursor, Windsurf and similar tools:
@@ -114,7 +120,7 @@ Screening statistics from public data (Yahoo Finance); not investment advice.
 | Growth | 3-year revenue and profit CAGR, operating-margin trend, FCF yield |
 | Quality | DuPont ROE, ROIC, FCF margin, accruals ratio, cash conversion cycle, share dilution |
 
-Formulas, sources and limits are in [docs/methodology.md](docs/methodology.md).
+Formulas, sources and limits are in [the methodology](https://shubhwade.github.io/isoline/methodology/).
 
 **Missing data is never turned into a zero.** If an input is not available the metric shows `n/a`
 and a note says why. A score is only shown when everything it needs is present. Banks and insurers
@@ -143,9 +149,21 @@ The HTML report is fully self-contained (no scripts, fonts or CDN), so it opens 
 
 ## MCP server (optional)
 
+With `pip install "isoline[mcp]"`:
+
 ```json
 { "mcpServers": { "isoline": { "command": "isoline", "args": ["serve"] } } }
 ```
+
+Or let uv install and run it on demand, with no separate install step:
+
+```json
+{ "mcpServers": { "isoline": { "command": "uvx", "args": ["--from", "isoline[mcp]", "isoline", "serve"] } } }
+```
+
+Tools and setup for each client are in the [MCP guide](https://shubhwade.github.io/isoline/mcp/).
+
+<!-- mcp-name: io.github.shubhwade/isoline -->
 
 ## Data and limitations
 
@@ -162,7 +180,7 @@ pip install -e ".[dev]"
 ruff check isoline tests && mypy && pytest
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Tests never use the live internet unless marked `network`.
+See [CONTRIBUTING.md](https://github.com/shubhwade/isoline/blob/main/CONTRIBUTING.md). Tests never use the live internet unless marked `network`.
 
 ### Repository layout
 
@@ -175,8 +193,8 @@ website/         the landing page
 .github/         CI, release and docs workflows, issue/PR templates
 ```
 
-Architecture, data sources, the release process and the roadmap are in [docs/project](docs/project/).
+Architecture, data sources, the release process and the roadmap are in [docs/project](https://github.com/shubhwade/isoline/tree/main/docs/project).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](https://github.com/shubhwade/isoline/blob/main/LICENSE).

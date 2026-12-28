@@ -58,6 +58,18 @@ production. After three-platform installation checks, GitHub receives the releas
 notes, contributors, wheels and source archives. Do not move a published tag. For
 a bad release, disable publishing, yank affected files as appropriate and issue a patch.
 
+## List the MCP server
+
+The [MCP registry](https://modelcontextprotocol.io/registry/quickstart) reads `server.json` and
+checks that the README of that exact version on PyPI contains the `mcp-name` line, so publish to
+it only after the PyPI release is live. A test keeps the version in `server.json` equal to the
+package version. Install `mcp-publisher` as described in the quickstart, then run:
+
+```bash
+mcp-publisher login github
+mcp-publisher publish
+```
+
 ## Production checks
 
 Verify the installed versions and public docs, website, reports, links, security headers,
