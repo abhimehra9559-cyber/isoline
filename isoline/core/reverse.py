@@ -6,8 +6,8 @@ import math
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from isoline.core.dcf import base_free_cash_flow, project, value
-from isoline.core.labels import at, series, to_float
+from isoline.core.dcf import aligned, base_free_cash_flow, project, value
+from isoline.core.labels import quote, share_count
 
 
 @dataclass
@@ -60,11 +60,11 @@ def run_reverse_dcf(
     terminal: float,
     years: int,
 ) -> ReverseDCFResult:
+    fin = aligned(fin)
     info = fin.get("info") or {}
-    currency = info.get("financialCurrency") or info.get("currency")
-    shares = to_float(info.get("sharesOutstanding")) or at(
-        series(fin.get("balance_sheet"), "shares")
-    )
+    market, market_currency = quote(info)
+    currency = info.get("financialCurrency") or market_currency
+    shares = share_count(info, fin.get("balance_sheet"))
     base, note = base_free_cash_flow(fin)
     result = ReverseDCFResult(
         ticker,
@@ -79,17 +79,18 @@ def run_reverse_dcf(
         years,
     )
     if price is None:
-        quote = to_float(info.get("currentPrice")) or to_float(info.get("regularMarketPrice"))
-        if quote is None or quote <= 0:
+        if market is None or market <= 0:
             result.notes.append(
                 "No positive market price. Supply --price in the reporting currency."
             )
-        elif not info.get("financialCurrency") or info.get("currency") != currency:
+        elif not info.get("financialCurrency") or market_currency != currency:
             result.notes.append(
                 "Cannot verify matching currencies. Supply --price in the reporting currency."
             )
         else:
-            result.price = quote
+            result.price = market
+    if fin.get("short_period"):
+        result.notes.append(fin["short_period"])
     if shares is None or shares <= 0:
         result.notes.append("A positive share count is required.")
     if base is None or base <= 0 or not math.isfinite(base):

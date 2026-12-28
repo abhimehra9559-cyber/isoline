@@ -41,6 +41,9 @@ HEADERS = [
     "Red_Flag_Count",
     "Highest_Concern",
     "Analyst_Brief",
+    "Fiscal_Period",
+    "Reporting_Currency",
+    "Source",
 ]
 
 
@@ -98,6 +101,9 @@ class PowerBIExporter:
                         len(res.red_flags),
                         res.highest_concern,
                         res.analyst_brief,
+                        res.statements.periods[0] if res.statements and res.statements.periods else "",
+                        res.reporting_currency or "",
+                        res.source,
                     ]
                 )
         self._generate_html_report(results, report_path(path), tickers)

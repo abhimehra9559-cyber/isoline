@@ -13,7 +13,7 @@ import requests
 
 from isoline.core import edgar, storage
 from isoline.core.errors import NoDataError, ProviderUnavailableError
-from isoline.core.loaders import _load_data_with_retry
+from isoline.core.loaders import _load_data_with_retry, _quiet
 from isoline.core.validation import validate_ticker
 
 FRAMES = ("income_stmt", "balance_sheet", "cashflow")
@@ -34,14 +34,15 @@ class Yahoo:
 
             yf = _import_yfinance()
 
-            item = yf.Ticker(ticker)
-            data: tuple[Any, ...] = (
-                item.info,
-                item.quarterly_income_stmt,
-                item.quarterly_balance_sheet,
-                item.quarterly_cashflow,
-                {},
-            )
+            with _quiet():  # yfinance prints HTTP errors, which would corrupt --json output
+                item = yf.Ticker(ticker)
+                data: tuple[Any, ...] = (
+                    item.info,
+                    item.quarterly_income_stmt,
+                    item.quarterly_balance_sheet,
+                    item.quarterly_cashflow,
+                    {},
+                )
         else:
             data = _load_data_with_retry(ticker)
         return dict(
@@ -194,5 +195,7 @@ def fetch(
         payload[k] = json.loads(
             frame.to_json(orient="split", date_format="iso", double_precision=15)
         )
-    storage.write(key, payload, 86400 if name == "sec" else 900)
+    # A response without the company profile is incomplete: let the next run fetch it again.
+    if not (str(payload.get("source", "")).startswith("Yahoo") and not payload["info"].get("symbol")):
+        storage.write(key, payload, 86400 if name == "sec" else 900)
     return bundle

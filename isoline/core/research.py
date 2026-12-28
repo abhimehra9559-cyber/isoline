@@ -50,12 +50,18 @@ def windows(fin: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
             if not 340 <= (selected[-1] - end).days <= 390:
                 break
             selected.append(end)
-        out.append(
-            (
-                start.date().isoformat(),
-                {**fin, **{k: f.reindex(columns=selected) for k, f in frames.items()}},
+        view = {**fin, **{k: f.reindex(columns=selected) for k, f in frames.items()}}
+        gap = (start - dates[i + 1]).days if i + 1 < len(dates) else 365
+        # SEC facts are already limited to flows of 350 to 380 days.
+        if gap < 340 and not str(fin.get("source", "")).startswith("SEC EDGAR"):
+            for key in ("income_stmt", "cashflow"):
+                if key in frames:
+                    view[key] = view[key].astype(object).mask(view[key].notna(), None)
+            view["short_period"] = (
+                f"The fiscal period ending {start.date()} follows the previous one by {gap} days, so it "
+                "may not cover a full year. Measures that need a full year are withheld."
             )
-        )
+        out.append((start.date().isoformat(), view))
     return out
 
 
@@ -143,16 +149,16 @@ def models(fin: dict[str, Any], latest: bool) -> tuple[dict[str, float | None], 
         ),
         False,
     )
-    record(
-        "graham_number",
-        lambda: math.sqrt(
-            22.5
-            * positive(get("Diluted EPS"), "EPS")
-            * positive(get("equity"), "Equity")
-            / positive(get("shares"), "Shares")
-        ),
-        False,
-    )
+    def graham() -> float:
+        eps = positive(get("Diluted EPS"), "EPS")
+        shares = positive(get("shares"), "Shares")
+        income = at(series(fin.get("income_stmt"), "net_income"))
+        # Depositary receipts and dual-class shares can report EPS per a different share unit.
+        if income and income > 0 and not 0.5 <= eps * shares / income <= 2:
+            raise Missing("EPS and share count refer to different share units")
+        return math.sqrt(22.5 * eps * positive(get("equity"), "Equity") / shares)
+
+    record("graham_number", graham, False)
     record("earnings_yield", ev_yield)
     record(
         "return_on_capital",

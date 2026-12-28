@@ -22,6 +22,9 @@ Run this command to export general valuation, health, and growth metrics:
 isoline powerbi --tickers INFY.NS TCS.NS WIPRO.NS HDFCBANK.NS RELIANCE.NS --export portfolio.csv
 ```
 
+Each row ends with `Fiscal_Period`, `Reporting_Currency` and `Source`, so you can see which accounts
+the figures come from. Do not add or average money amounts across currencies.
+
 ### Red Flags Export (Granular tracking)
 Run this command to export flag-level details for each ticker (one row per flag per ticker):
 ```bash

@@ -18,6 +18,15 @@
 - CSV exports keep zero scores and ratios distinct from missing data. The TUI sector screen now passes the same defaults as the CLI.
 - The README download badge showed only the last 30 days (979) because no pepy.tech API key is set. It now shows all-time downloads of `isoline` and the legacy `telmus` combined as one number (16.7k at the time of writing), read from pepy.tech's public badge when no key is set. If a count cannot be read, the previous badge stays instead of a partial or estimated figure.
 - Each nightly badge update also triggered a failed Vercel preview, because the `badges` branch holds only the badge data and has no `website/` folder. The branch now carries a Vercel config that skips deployment.
+- Scans of companies whose provider data omits total liabilities (NVIDIA, for example) now show Altman Z″ and debt/equity. The missing line is total assets less total equity, and is marked as computed.
+- EV/EBITDA is withheld when the quote and the accounts use different currencies. Infosys on the NSE showed about 900 because rupees were divided by dollars.
+- Prices in pence, South African cents and agorot are converted to whole units, so London companies that report in pounds get a DCF margin of safety, free cash flow yield and reverse DCF.
+- Per-share DCF values count every share class. Companies such as Alphabet and Berkshire Hathaway were divided by the quoted class only. A provider P/B that belongs to another share class is recalculated.
+- The Graham number is withheld when EPS and the share count refer to different share units, as for some depositary receipts.
+- `isoline value` and `isoline reverse` use the same date-aligned years as `isoline scan`. Income and cash flow measures are withheld for a possible short fiscal year instead of being treated as twelve months.
+- A scan says when Yahoo returned no company profile, and no longer caches that incomplete response. Messages that yfinance prints during quarterly requests no longer reach the output.
+- When the SEC refuses a request, the message explains that `ISOLINE_CONTACT` needs your email address.
+- Scan and Power BI CSV files name the fiscal period, reporting currency and source.
 
 ## v0.9.0
 ### Added

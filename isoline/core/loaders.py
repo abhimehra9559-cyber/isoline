@@ -190,6 +190,8 @@ def _fallback(ticker: str, primary: IsolineError) -> dict[str, Any]:
         bundle = edgar.load_edgar(ticker)
     except IsolineError as exc:
         logger.debug("EDGAR fallback failed for %s: %s", ticker, exc)
+        if exc.hint == edgar.CONTACT_HINT:
+            primary.hint = f"{primary.hint} For US companies the SEC can fill in. {exc.hint}"
         raise primary from exc
     bundle["notes"] = [
         *bundle.get("notes", []),

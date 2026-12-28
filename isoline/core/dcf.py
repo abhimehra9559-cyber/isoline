@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from isoline.core.labels import at, series, to_float
+from isoline.core.labels import is_financial_company, quote, series, share_count
 
 DEFAULT_DISCOUNT = 0.10
 DEFAULT_TERMINAL = 0.025
@@ -116,6 +116,14 @@ def base_free_cash_flow(fin: dict[str, Any]) -> tuple[float | None, str]:
     return sum(flows) / len(flows), f"mean of the last {len(flows)} reported year(s)"
 
 
+def aligned(fin: dict[str, Any]) -> dict[str, Any]:
+    """The same date-aligned annual view that ``scan`` uses, so both give one answer."""
+    from isoline.core.research import windows
+
+    periods = windows(fin)
+    return periods[0][1] if periods else fin
+
+
 def default_growth(fin: dict[str, Any]) -> float | None:
     rev = series(fin.get("income_stmt"), "revenue")
     if not rev or len(rev) < 4 or rev[0] is None or rev[3] is None or rev[3] <= 0 or rev[0] <= 0:
@@ -132,9 +140,13 @@ def run_dcf(
     terminal: float | None = None,
     years: int = DEFAULT_YEARS,
 ) -> DCFResult:
+    fin = aligned(fin)
     info = fin.get("info") or {}
-    currency = info.get("financialCurrency") or info.get("currency")
+    price, price_ccy = quote(info)
+    currency = info.get("financialCurrency") or price_ccy
     res = DCFResult(ticker=ticker, currency=currency, assumptions=None)
+    if fin.get("short_period"):
+        res.notes.append(fin["short_period"])
     if years < 1 or years > 15:
         res.notes.append("Explicit period must be between 1 and 15 years.")
         return res
@@ -166,7 +178,9 @@ def run_dcf(
         res.notes.append(f"Discount rate {r:.1%} is a default assumption, not an estimate of this company's cost of equity; set --discount.")
     if tg > 0.04:
         res.notes.append("Terminal growth above 4% usually exceeds long-run nominal economic growth.")
-    shares = to_float(info.get("sharesOutstanding")) or at(series(fin.get("balance_sheet"), "shares"))
+    if is_financial_company(info):
+        res.notes.append("Cash flow of banks and insurers includes deposits and lending, so this estimate says little about them.")
+    shares = share_count(info, fin.get("balance_sheet"))
     equity, term_share = _safe_value(base, r, g, tg, years)
     res.equity_value, res.terminal_share = equity, term_share
     res.per_share = _per_share(equity, shares)
@@ -175,8 +189,7 @@ def run_dcf(
     if term_share is not None and term_share > 0.75:
         res.notes.append(f"{term_share:.0%} of the value comes from the terminal value; the estimate is sensitive to long-run assumptions.")
 
-    price = to_float(info.get("currentPrice")) or to_float(info.get("regularMarketPrice"))
-    price_ccy, fin_ccy = info.get("currency"), info.get("financialCurrency")
+    fin_ccy = info.get("financialCurrency")
     if price is None:
         res.notes.append("No market price available (for example from the SEC fallback), so no margin of safety.")
     elif price_ccy and fin_ccy and price_ccy != fin_ccy:
