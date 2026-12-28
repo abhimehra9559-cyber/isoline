@@ -1,5 +1,6 @@
 ---
 template: home.html
+title: Financial statement analysis in Python
 ---
 
 # isoline
@@ -51,5 +52,9 @@ isoline scan INFY.NS
 ```
 
 See the [Quickstart](quickstart.md), [CLI](cli.md), [SDK](sdk.md) and [MCP](mcp.md) pages.
+
+Guides: [Piotroski F-score](guides/piotroski-f-score-python.md),
+[Altman Z-score](guides/altman-z-score-python.md) and
+[Beneish M-score](guides/beneish-m-score-python.md) in Python.
 
 *Isoline provides screening statistics from public data. It is not investment advice and is not a SEBI-registered research analyst or investment adviser.*

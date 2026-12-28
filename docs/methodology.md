@@ -1,3 +1,7 @@
+---
+description: "Formulas, sources and limits for the Piotroski F-score, Altman Z″-score, Beneish M-score and the ratios that Isoline reports."
+---
+
 # Methodology
 
 Isoline reads annual statements from Yahoo Finance and reports **screening statistics**, not

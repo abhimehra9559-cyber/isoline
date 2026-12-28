@@ -3,6 +3,7 @@
 ## v0.10.0 - unreleased preview
 
 ### Added
+- Guides for calculating the Piotroski, Altman and Beneish scores in Python, with examples that the test suite runs, and search descriptions for the main documentation pages.
 - Peer median, quartiles and percentile ranks, saved watchlists and safe custom screens with reasons for exclusions.
 - Quarterly and trailing statements, dated FX translations, provider selection, SQLite snapshots and SEC revision notes.
 - Annual score charts, Montier, Springate, Zmijewski, Graham, Greenblatt components, the Sloan cash proxy, software Rule of 40 and plain-language cash flow checks.

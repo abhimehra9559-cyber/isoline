@@ -1,3 +1,7 @@
+---
+description: "Install Isoline, scan a stock for Piotroski, Altman and Beneish scores, read the results and export them to Excel, CSV or JSON."
+---
+
 # Quickstart
 
 ## 1. Install

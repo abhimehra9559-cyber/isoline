@@ -1,3 +1,7 @@
+---
+description: "How Isoline estimates value with a discounted cash flow model, and how the reverse DCF finds the growth a share price implies."
+---
+
 # Valuation (DCF)
 
 ```bash
