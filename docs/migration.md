@@ -2,8 +2,8 @@
 
 ## What changes in 0.10?
 
-The preview retains the CLI and the `telmus` compatibility shim. Install from the
-reviewed checkout with `python -m pip install .` to try the new commands before release.
+The CLI and the `telmus` compatibility shim are unchanged. Upgrade with
+`pip install -U isoline`.
 Annual analysis remains the default. The console now includes score trends. Financial
 measures use aligned dates, so mismatched or gapped years can produce fewer results.
 New checks can change the red-flag list. Scan JSON retains schema version 1 with

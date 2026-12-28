@@ -29,7 +29,7 @@ points and terminal growth by +/-1 point.
 
 What would a company have to earn in free cash flow to justify a given price? Run
 `isoline reverse AAPL` for a market quote or `isoline reverse AAPL --price 200` to test a
-hypothetical price. This feature is available from source ahead of the next release.
+hypothetical price.
 
 For the website’s **synthetic Acme Industrial** example, average free cash flow is
 $111.67 million and there are 100 million shares. Hold the discount rate at 10% and

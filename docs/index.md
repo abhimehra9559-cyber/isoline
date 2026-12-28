@@ -28,7 +28,7 @@ See [Methodology](methodology.md) for definitions, adaptations and source refere
 - **Python SDK** and **MCP server** (optional extra) on the same engine.
 - **Local:** runs on your machine; isoline sends no telemetry.
 
-## Research workflows in the 0.10 preview
+## Research workflows
 
 Use [peers](cli.md#peers) for explicit cohorts and [watch](cli.md#watch) for saved lists.
 [Statement views](providers.md) include quarterly, TTM and optional currency translation.

@@ -27,7 +27,7 @@ It is self-contained: inline styles and inline SVG only, no JavaScript, web font
 
 Dashboard (with margin and revenue charts built from the scan's own data, so the workbook never needs a second download), Summary, Valuation, Health, Growth and Red Flags sheets, plus **Income Statement**, **Balance Sheet** and **Cash Flow** sheets at full precision (costs and outflows negative). Missing values are `n/a`. Text from the data provider can never become a live spreadsheet formula: only Isoline's own sheet references are formulas.
 
-## Research preview
+## Sample report
 
 Open the [synthetic Acme report](assets/sample-report.html) to inspect the executive
 summary, financial statements, annual scores and charts. The demo uses fictional data.

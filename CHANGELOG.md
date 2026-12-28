@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.10.0 - unreleased preview
+## v0.10.0
 
 ### Added
 - Peer median, quartiles and percentile ranks, saved watchlists and safe custom screens with reasons for exclusions.
