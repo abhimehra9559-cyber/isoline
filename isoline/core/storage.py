@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import sqlite3
 import sys
@@ -18,6 +19,8 @@ if sys.version_info >= (3, 11):
     import tomllib
 else:
     import tomli as tomllib
+
+logger = logging.getLogger(__name__)
 
 
 def home() -> Path:
@@ -59,17 +62,26 @@ def database() -> Iterator[sqlite3.Connection]:
 
 
 def read(key: str) -> Any:
-    with database() as db:
-        row = db.execute(
-            "SELECT payload FROM cache WHERE key=? AND expires>?", (key, time.time())
-        ).fetchone()
-    return json.loads(row[0]) if row else None
+    """A fresh cached payload, or None. An unusable cache counts as a miss, never an error."""
+    try:
+        with database() as db:
+            row = db.execute(
+                "SELECT payload FROM cache WHERE key=? AND expires>?", (key, time.time())
+            ).fetchone()
+        return json.loads(row[0]) if row else None
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        logger.debug("Cache read skipped: %s", exc)
+        return None
 
 
 def write(key: str, payload: Any, ttl: int) -> None:
+    """Best effort: a read-only home, full disk or damaged file must not fail a scan."""
     data = json.dumps(payload, allow_nan=False)
-    with database() as db:
-        db.execute("INSERT OR REPLACE INTO cache VALUES (?,?,?)", (key, time.time() + ttl, data))
+    try:
+        with database() as db:
+            db.execute("INSERT OR REPLACE INTO cache VALUES (?,?,?)", (key, time.time() + ttl, data))
+    except (OSError, sqlite3.Error) as exc:
+        logger.debug("Cache write skipped: %s", exc)
 
 
 def cache_info(clear: bool = False) -> tuple[int, int]:

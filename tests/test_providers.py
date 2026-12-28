@@ -28,6 +28,23 @@ def test_snapshots():
     assert storage.cache_info() == (0, 0)
 
 
+@pytest.mark.parametrize("damage", ["home_is_a_file", "corrupt_database"])
+def test_unusable_cache_never_blocks_a_scan(tmp_path, monkeypatch, damage):
+    """Containers and notebooks often have no writable home; the cache is only an optimisation."""
+    root = tmp_path / "broken"
+    if damage == "home_is_a_file":
+        root.write_text("not a directory")
+    else:
+        root.mkdir()
+        (root / "state.sqlite3").write_text("not a database" * 50)
+    monkeypatch.setenv("ISOLINE_HOME", str(root))
+    with patch("isoline.core.scanner.load_financials", return_value=synthetic()):
+        res = CliRunner().invoke(app, ["scan", "ACME", "--no-report"])
+    assert res.exit_code == 0, res.output
+    # Watchlists hold user data, so they still report the problem instead of losing it.
+    assert CliRunner().invoke(app, ["watch", "add", "AAPL"]).exit_code != 0
+
+
 def test_ttm_and_fx():
     st = StatementsEngine().run(synthetic())
     with pytest.raises(ValueError):
