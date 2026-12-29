@@ -4,7 +4,7 @@ Four scenes in the Isoline brand (black, white, one vermilion signal colour): a 
 card over ridgeline terrain, the REAL `isoline scan` output on the synthetic sample
 company from make_sample_assets.py, the report it writes scrolling in a browser window,
 and an install card. Frames are rendered with Playwright's Chromium and encoded with a
-two-pass ffmpeg palette. Also writes og.png, the 1200x630 social preview of the website.
+two-pass ffmpeg palette. The website's link preview comes from make_og_image.py instead.
 
     pip install playwright pillow && python -m playwright install chromium
     python examples/make_sample_assets.py docs/assets      # writes sample-report.png
@@ -229,15 +229,6 @@ def main() -> None:
             pg.evaluate("document.fonts.ready")
             pg.screenshot(path=str(tmp / f"f{i:04d}.png"))
         browser.close()
-
-    # social preview (1200x630) from the settled title frame
-    from PIL import Image
-
-    title_idx = 15
-    Image.open(tmp / f"f{title_idx:04d}.png").convert("RGB").crop((0, 0, W, 630)).save(outdir / "og.png", optimize=True)
-    site = Path(__file__).resolve().parents[1] / "website"
-    if site.is_dir() and outdir.resolve() == (site.parent / "docs" / "assets").resolve():
-        shutil.copyfile(outdir / "og.png", site / "og.png")  # served at https://isolinee.vercel.app/og.png
 
     concat = tmp / "list.txt"
     with concat.open("w") as fh:

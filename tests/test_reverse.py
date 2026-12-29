@@ -7,7 +7,7 @@ from typer.testing import CliRunner
 
 from examples.make_sample_assets import synthetic
 from isoline.cli.app import app
-from isoline.core.dcf import run_dcf
+from isoline.core.dcf import project, run_dcf
 from isoline.sdk import reverse
 from tests.test_dcf import _fin
 
@@ -74,3 +74,24 @@ def test_cli_and_website_match_synthetic_company():
             low, high = [f"{data['sensitivity'][i]['implied_growth']:.2%}" for i in (1, 3)]
             assert f"{price}: {[growth, flow, low, high]}" in page
             assert growth in runner.invoke(app, args).stdout
+
+
+def test_website_tables_match_the_engine():
+    """The scroll story draws these numbers, so every price step and scenario is re-run here."""
+    import re
+
+    page = (Path(__file__).parents[1] / "website/index.html").read_text(encoding="utf-8")
+    fin = synthetic()
+    flows = page.split("const reverseFlows = {", 1)[1].split("};", 1)[0]
+    with patch("isoline.core.loaders.load_financials", return_value=fin):
+        for price in range(14, 26):
+            result = reverse("ACME", price=price)
+            low, high = (f"{result.sensitivity[i]['implied_growth']:.2%}" for i in (1, 3))
+            row = [f"{result.implied_growth:.2%}", f"{result.projected_fcf[0] / 1e6:.2f}", low, high]
+            assert f"{price}: {row}" in page
+            assert f"{price}: {[round(v / 1e6, 1) for v in result.projected_fcf]}" in flows
+    dcf = run_dcf(fin, "ACME")
+    for scenario in dcf.scenarios:
+        path = project(dcf.assumptions.base_fcf, scenario.growth, dcf.assumptions.terminal_growth, 5)
+        assert f"{scenario.name.upper()} = {[round(v / 1e6, 1) for v in path]}" in page
+        assert re.search(rf"{scenario.name} <b>\${scenario.per_share:.2f}</b>", page)
