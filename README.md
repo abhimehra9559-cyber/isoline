@@ -31,8 +31,6 @@ isoline scan AAPL
 
 ## What you get
 
-The new research commands below are in the **0.10.0 preview**. Install from this checkout with `python -m pip install .` until the release is published.
-
 | | |
 |---|---|
 | **Scores** | Piotroski F (9 signals), Altman Z-double-prime, Beneish M (8 variables) |
@@ -47,7 +45,7 @@ The new research commands below are in the **0.10.0 preview**. Install from this
 | **Watchlists** | `isoline watch add AAPL MSFT` then `isoline watch run --where "roe>0.12"` |
 | **Period & currency** | `isoline statements AAPL --period ttm --currency EUR` with dated exchange rates |
 | **Custom screens** | `isoline screen --universe IT --where "piotroski>=7 and altman_z>3" --json` |
-| **Reverse DCF** | `isoline reverse AAPL` shows the cash flow growth implied by the quote. Try a different price with `--price` (unreleased) |
+| **Reverse DCF** | `isoline reverse AAPL` shows the cash flow growth implied by the quote. Try a different price with `--price` |
 | **Integrations** | Python SDK, Power BI export, optional MCP server for AI coding tools |
 | **Honest data** | Missing inputs show `n/a` with a note, never a zero. Yahoo Finance first, SEC EDGAR fallback for US tickers |
 | **Secure by default** | Self-contained reports with a strict CSP, spreadsheet formula-injection protection, validated inputs everywhere (CLI, SDK, MCP), no network calls from exporters; see [SECURITY.md](https://github.com/shubhwade/isoline/blob/main/SECURITY.md) |

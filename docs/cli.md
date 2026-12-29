@@ -41,7 +41,7 @@ isoline reverse AAPL
 isoline reverse MSFT --price 350 --discount 0.09 --terminal 0.025 --years 7 --json
 ```
 
-Find the year-one free cash flow growth implied by a share price. Omit `--price` for a matching quote or supply a positive price per share in the reporting currency. See [Reverse DCF](valuation.md#reverse-dcf) for limits and examples. Available from source until the next release.
+Find the year-one free cash flow growth implied by a share price. Omit `--price` for a matching quote or supply a positive price per share in the reporting currency. See [Reverse DCF](valuation.md#reverse-dcf) for limits and examples.
 
 ## statements
 

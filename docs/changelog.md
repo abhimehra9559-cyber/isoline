@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.10.0 - unreleased preview
+## v0.10.0
 
 ### Added
 - Guides for calculating the Piotroski, Altman and Beneish scores in Python, with examples that the test suite runs, and search descriptions for the main documentation pages.
