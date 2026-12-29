@@ -17,7 +17,7 @@ telmus = "telmus:main"
 
 [project.urls]
 Successor = "https://pypi.org/project/isoline/"
-Repository = "https://github.com/shubhwade/telmus"
+Repository = "https://github.com/shubhwade/isoline"
 
 [tool.hatch.build.targets.wheel]
 packages = ["telmus"]

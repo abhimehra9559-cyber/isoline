@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shubhwade/isoline",
+  "title": "Isoline",
+  "description": "Financial statements, Piotroski, Altman and Beneish scores, DCF and screening for listed companies",
+  "repository": {
+    "url": "https://github.com/shubhwade/isoline",
+    "source": "github"
+  },
+  "websiteUrl": "https://isolinee.vercel.app",
+  "version": "0.10.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "isoline",
+      "version": "0.10.0",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "mcp>=1.20,<3",
+          "description": "Adds the MCP SDK, which is an optional extra of the package"
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

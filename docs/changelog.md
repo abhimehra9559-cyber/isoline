@@ -13,6 +13,8 @@
 
 ### Changed
 - Annual calculations align dates. Incomplete or inconsistent fiscal periods and currency mismatches may now suppress unreliable values. No commands or keys removed. See docs/migration.md.
+- The package ships `py.typed`, so type checkers use its annotations. PyPI metadata names the scores, Python 3.14 and the issue tracker. The source archive no longer includes stray files from `examples/` and `legacy/`.
+- `server.json` describes the MCP server for the MCP registry. The README and MCP guide show how to run Isoline with `uvx`, and README links now work on the PyPI page.
 - The CLI version check skips the analysis stack. The website serves local fonts and supports same-origin requests.
 
 ### Fixed
