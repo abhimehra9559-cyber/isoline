@@ -7,9 +7,10 @@ and historic FX quotes expire after one day. Other commands use the original ses
 The cache is local and unencrypted. Clear it with `isoline cache clear`.
 
 Choose `--provider auto` (Yahoo with annual US SEC fallback), `yahoo`, `sec` or
-`fmp`. For SEC set `ISOLINE_CONTACT` to your contact email. Companyfacts annual
+`fmp`. For SEC set `ISOLINE_CONTACT` to your email address. The SEC refuses requests without one. Companyfacts annual
 10-K observations are fetched with at least 150 ms between request starts in one process.
-For Financial Modeling Prep supply `FMP_API_KEY` and a plan covering all three
+The Financial Modeling Prep adapter is experimental: it has not been checked against a live
+account. Supply `FMP_API_KEY` and a plan covering all three
 statement endpoints. Prefer environment variables over plaintext config. For a custom
 Python source, implement `isoline.core.providers.Provider` with a unique name and
 `fetch(ticker, quarterly)` returning info, source and three date-column dataframes.

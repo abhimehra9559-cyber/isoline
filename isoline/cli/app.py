@@ -382,6 +382,10 @@ def scan(
                     writer.writerow(
                         ["Summary", "Analyst Brief", result.analyst_brief, ""]
                     )
+                    periods = result.statements.periods if result.statements else []
+                    writer.writerow(["Summary", "Fiscal Period", periods[0] if periods else "n/a", ""])
+                    writer.writerow(["Summary", "Reporting Currency", result.reporting_currency or "n/a", ""])
+                    writer.writerow(["Summary", "Source", result.source or "n/a", ""])
 
                     writer.writerow(
                         [

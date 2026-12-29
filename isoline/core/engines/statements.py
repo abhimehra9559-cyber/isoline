@@ -3,8 +3,8 @@
 Every value comes straight from the provider's statements, matched to its fiscal
 period by date. Nothing is estimated or back-filled: a line the company did not
 report is ``None`` (shown as n/a), and a line with no values at all is left out.
-Two lines are arithmetic on reported figures and are marked ``computed``: free cash
-flow (when the provider has no such row) and total liabilities and equity.
+Three lines are arithmetic on reported figures and are marked ``computed``: free cash
+flow and total liabilities (when the provider has no such row) and total liabilities and equity.
 
 Sign convention (as in published statements): costs and expenses are shown in
 parentheses; cash-flow lines keep the provider's sign (outflows negative).
@@ -167,6 +167,15 @@ class StatementsEngine:
         inc = _build(income, INCOME, periods)
         bal = _build(balance, BALANCE, periods)
         cfs = _build(cashflow, CASHFLOW, periods)
+
+        # A missing total liabilities line follows from total assets and total equity.
+        if _find(bal, "total_liabilities") is None:
+            total, equity = _find(bal, "total_assets"), _find(bal, "equity_incl_minority")
+            if total and equity:
+                owed = [None if a is None or e is None else a - e for a, e in zip(total.values, equity.values, strict=True)]
+                if any(v is not None for v in owed):
+                    line = StatementLine("Total liabilities", owed, "subtotal", "total_liabilities", "Liabilities", computed=True)
+                    bal.insert(next((i for i, ln in enumerate(bal) if ln.group in ("Equity", "Memo")), len(bal)), line)
 
         # Free cash flow = operating cash flow - |capex|, only where both are reported.
         if _find(cfs, "fcf") is None:

@@ -13,7 +13,7 @@ Limits (stated, not hidden):
   * Companies choose among equivalent XBRL tags, so a line item can be missing; it is
     left missing rather than approximated.
   * The SEC asks every client to declare itself and to stay under 10 requests/second.
-    Set ``ISOLINE_CONTACT`` (an email or site) to identify yourself.
+    Set ``ISOLINE_CONTACT`` to your email address: the ticker list is refused without one.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ import json
 import re
 import threading
 import time
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from datetime import date
@@ -76,6 +77,9 @@ _INSTANT: dict[str, list[str]] = {
         "StockholdersEquity",
         "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
     ],
+    "Total Equity Gross Minority Interest": [
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    ],
     "Retained Earnings": ["RetainedEarningsAccumulatedDeficit"],
     "Long Term Debt": ["LongTermDebtNoncurrent", "LongTermDebt"],
     "Accounts Receivable": ["AccountsReceivableNetCurrent"],
@@ -90,6 +94,11 @@ _INSTANT: dict[str, list[str]] = {
 _INCOME = ["Total Revenue", "Cost Of Revenue", "Gross Profit", "Selling General And Administration",
            "EBIT", "Interest Expense", "Pretax Income", "Tax Provision", "Net Income"]
 _CASH = ["Reconciled Depreciation", "Operating Cash Flow", "Capital Expenditure"]
+
+CONTACT_HINT = (
+    "The SEC asks automated clients for a contact address. "
+    "Set ISOLINE_CONTACT to your email address and try again."
+)
 
 _lock = threading.Lock()
 _last_call = 0.0
@@ -117,7 +126,10 @@ def _get_json(url: str) -> Any:
         with urllib.request.urlopen(req, timeout=20) as resp:  # noqa: S310  # nosec B310
             return json.load(resp)
     except Exception as exc:
-        raise ProviderUnavailableError(f"Could not reach SEC EDGAR ({exc})") from exc
+        error = ProviderUnavailableError(f"Could not reach SEC EDGAR ({exc})")
+        if isinstance(exc, urllib.error.HTTPError) and exc.code == 403 and "@" not in env("CONTACT"):
+            error.hint = CONTACT_HINT
+        raise error from exc
 
 
 def is_us_symbol(symbol: str) -> bool:

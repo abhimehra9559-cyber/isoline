@@ -139,7 +139,41 @@ def series(df: Any, key: str) -> list[float | None] | None:
         values = _periods_newest_first(s)
         if any(v is not None for v in values):
             return values
-    return None
+    return _derived_liabilities(df) if key == "total_liabilities" else None
+
+
+def _derived_liabilities(df: pd.DataFrame) -> list[float | None] | None:
+    """Total assets less total equity including minority interests.
+
+    Some balance sheets omit the total liabilities line (NVIDIA's on Yahoo, for example).
+    This is the accounting identity, not an estimate, and needs both reported totals.
+    """
+    assets, equity = series(df, "total_assets"), series(df, "Total Equity Gross Minority Interest")
+    if assets is None or equity is None:
+        return None
+    return [None if a is None or e is None else a - e for a, e in zip(assets, equity, strict=True)]
+
+
+# Exchanges that quote in a hundredth of the currency: London, Johannesburg and Tel Aviv.
+_SUBUNITS = {"GBp": "GBP", "GBX": "GBP", "ZAc": "ZAR", "ZAX": "ZAR", "ILA": "ILS"}
+
+
+def quote(info: dict[str, Any]) -> tuple[float | None, str | None]:
+    """Share price and its currency in whole units (450 GBp is 4.50 GBP)."""
+    price = to_float(info.get("currentPrice")) or to_float(info.get("regularMarketPrice"))
+    currency = info.get("currency")
+    if currency in _SUBUNITS:
+        return None if price is None else price / 100, _SUBUNITS[currency]
+    return price, currency
+
+
+def share_count(info: dict[str, Any], balance: Any) -> float | None:
+    """Shares behind the whole company. ``sharesOutstanding`` covers only the quoted class."""
+    return (
+        to_float(info.get("impliedSharesOutstanding"))
+        or to_float(info.get("sharesOutstanding"))
+        or at(series(balance, "shares"))
+    )
 
 
 def at(values: list[float | None] | None, i: int = 0) -> float | None:

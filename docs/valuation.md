@@ -22,7 +22,7 @@ your assumptions imply. It is **not a price target, a recommendation or investme
 | Growth | Year-1 growth (`--growth`, default: 3-year revenue CAGR limited to 0-15%) fades linearly to terminal growth by the last explicit year. |
 | Terminal value | Gordon growth: FCF in the last year x (1 + g) / (r - g), discounted back. Requires r > g. |
 | Equity value | Present value of the explicit cash flows plus the present value of the terminal value. Because the cash flow is already after interest, **net debt is not subtracted again**. |
-| Per share | Equity value divided by shares outstanding. |
+| Per share | Equity value divided by all shares outstanding, including share classes that are not quoted. |
 | Margin of safety | (value per share - price) / value per share, only when price and the estimate are in the same currency. |
 
 Scenarios: **Bear** halves growth and adds 1 point to the discount rate; **Bull** multiplies growth

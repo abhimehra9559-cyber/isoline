@@ -143,7 +143,7 @@ get `n/a` for Altman and Beneish because those models do not apply to them.
 |---|---|
 | `isoline: command not found` | Open a new terminal; with pip use `python -m isoline`, or install with `pipx` |
 | `No financial data available` | Check the symbol on finance.yahoo.com and add the exchange suffix |
-| Rate limited / unreachable | Wait a few minutes; check proxy/VPN. Isoline retries 3 times automatically |
+| Rate limited / unreachable | Wait a few minutes; check proxy/VPN. Isoline retries 3 times automatically. For US companies, set `ISOLINE_CONTACT` to your email address so the SEC fallback works |
 | `isoline serve` says it needs an extra | `pip install "isoline[mcp]"` |
 | Anything else | `isoline --debug scan AAPL` and open an issue with the output |
 

@@ -11,6 +11,12 @@ investment advice. Rules that apply everywhere:
 * A score is shown only when every input it needs exists for the required years.
 * Statement rows are looked up by canonical name, so both old and current yfinance labels work.
 * Year *t* is the latest fiscal year, *t-1* the one before.
+* If a balance sheet omits total liabilities, they are total assets less total equity including
+  minority interests. Both totals must be reported, and statements mark the line as computed.
+* If the latest fiscal period ends under 340 days after the one before, it may be a short year.
+  Measures based on its income or cash flow are withheld and a note says so.
+* When a share is quoted in a different currency from the accounts, ratios that use market cap and
+  EV/EBITDA are withheld. Prices in pence, South African cents and agorot are converted to whole units.
 
 ## Piotroski F-score (0-9)
 
@@ -109,7 +115,7 @@ latest available filings, which may include restatements.
 | Zmijewski | Rounded X = −4.3 − 4.5 × net income/assets + 5.7 × liabilities/assets − 0.004 × current assets/current liabilities. Zmijewski (1984), *Methodological Issues Related to the Estimation of Financial Distress Prediction Models*. This is a discriminant index, not a probability. |
 | Springate | S = (1.03 × working capital + 3.07 × EBIT + 0.4 × sales)/assets + 0.66 × pretax income/current liabilities. Springate (1978), *Predicting the Possibility of Failure in a Canadian Firm*, Simon Fraser University. |
 | Sloan cash proxy | (net income − operating cash flow) / mean beginning and ending assets. Cash-flow adaptation of Sloan (1996), *Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings?* The original study used balance-sheet accruals. |
-| Graham number | √(22.5 × annual diluted EPS × closing equity / ordinary shares). Positive inputs only. Graham, *The Intelligent Investor*, chapter 14, combined P/E and P/B ceiling. Annual EPS substitutes for normalized earnings. |
+| Graham number | √(22.5 × annual diluted EPS × closing equity / ordinary shares). Positive inputs only, and withheld when EPS and the share count refer to different share units, as for some depositary receipts. Graham, *The Intelligent Investor*, chapter 14, combined P/E and P/B ceiling. Annual EPS substitutes for normalized earnings. |
 | Greenblatt components | Earnings yield = EBIT / current enterprise value in matching currency. Return on capital = EBIT / (current assets − current liabilities + net PPE). Positive denominators only. Simplified working capital includes cash and short debt. Greenblatt, *The Little Book That Beats the Market*, appendix. |
 | Rule of 40 | Revenue change / prior revenue + (CFO − absolute capex) / current revenue. Decimal 0.40 denotes 40 points. Software industry only. FCF-margin variant of Brad Feld (2015), *The Rule of 40% for a Healthy SaaS Company*. Heuristic only. |
 
