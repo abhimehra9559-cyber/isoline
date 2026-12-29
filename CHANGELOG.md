@@ -16,6 +16,7 @@
 - The CLI version check skips the analysis stack. The website serves local fonts and supports same-origin requests.
 
 ### Fixed
+- A scan no longer fails when the local cache cannot be used (read-only home folder, as in many containers and notebooks, or a damaged cache file). It continues without the cache. Watchlist commands still report the error.
 - CSV exports keep zero scores and ratios distinct from missing data. The TUI sector screen now passes the same defaults as the CLI.
 - The README download badge showed only the last 30 days (979) because no pepy.tech API key is set. It now shows all-time downloads of `isoline` and the legacy `telmus` combined as one number (16.7k at the time of writing), read from pepy.tech's public badge when no key is set. If a count cannot be read, the previous badge stays instead of a partial or estimated figure.
 - Each nightly badge update also triggered a failed Vercel preview, because the `badges` branch holds only the badge data and has no `website/` folder. The branch now carries a Vercel config that skips deployment.
