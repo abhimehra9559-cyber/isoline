@@ -1,5 +1,5 @@
 site_name: isoline
-site_description: Financial statement analysis for AI IDEs and coding agents
+site_description: "Isoline: open-source financial statement analysis in Python. Piotroski, Altman and Beneish scores, DCF, screening and reports from the command line, an SDK or MCP."
 docs_dir: docs
 exclude_docs: |
   internal/
@@ -57,6 +57,10 @@ nav:
   - Home: index.md
   - Quick start: quickstart.md
   - Migration and FAQ: migration.md
+  - Guides:
+    - Piotroski F-score in Python: guides/piotroski-f-score-python.md
+    - Altman Z-score in Python: guides/altman-z-score-python.md
+    - Beneish M-score in Python: guides/beneish-m-score-python.md
   - Reference:
     - CLI: cli.md
     - Generated options: options.md

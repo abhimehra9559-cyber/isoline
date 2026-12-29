@@ -1,3 +1,7 @@
+---
+description: "Set up the Isoline MCP server so Claude, Cursor, Windsurf and other AI tools can read financial statements, scores and valuations."
+---
+
 # MCP Server Guide
 
 isoline can run as an MCP server so AI assistants and agents can call financial analytics tools directly. This makes valuation, health, growth, and red-flag metrics available to Claude, Cursor, Windsurf, and other MCP-compatible clients.

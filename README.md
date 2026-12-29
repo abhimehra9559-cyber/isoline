@@ -89,6 +89,10 @@ isoline --help
 Tickers use Yahoo Finance symbols. Outside the US add the exchange suffix: `INFY.NS` (NSE),
 `RELIANCE.BO` (BSE), `VOD.L` (London), `SAP.DE` (Xetra).
 
+Step-by-step guides: [Piotroski F-score](https://shubhwade.github.io/isoline/guides/piotroski-f-score-python/),
+[Altman Z-score](https://shubhwade.github.io/isoline/guides/altman-z-score-python/) and
+[Beneish M-score](https://shubhwade.github.io/isoline/guides/beneish-m-score-python/) in Python.
+
 Sample output (a **synthetic** company with deliberately incomplete data, real formatting):
 
 ```text
