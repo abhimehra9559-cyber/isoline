@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-MBxMtXYHJaeZhXWHLwaOfIA+uKL6MyBTc6xDHZ/G+L4=' 'sha256-AI10JUtaJHbykpCnJ7JIbecD9K3IxgaRyVgBgxwK0pM=' 'sha256-mndtTMtKWYcTjwoiB8nEsUfZ1Uzk1AYORAH+GEGObEk='; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'sha256-lZ39DCQ81Y7wIAvaPqgzewFkLkRIGIMRkvIlZYTA79M=' 'sha256-Bb97RAqTKbm5VEWTXpg3H4jxPcXug0KISwJkj7v6/Ss=' 'sha256-y4wYACeDP2PHFaUP6n2RJT5/jJP8fnCMncu3VHnNLuk='; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
         },
         {
           "key": "Strict-Transport-Security",

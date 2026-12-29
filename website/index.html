@@ -1,965 +1,1096 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MBxMtXYHJaeZhXWHLwaOfIA+uKL6MyBTc6xDHZ/G+L4=' 'sha256-AI10JUtaJHbykpCnJ7JIbecD9K3IxgaRyVgBgxwK0pM=' 'sha256-mndtTMtKWYcTjwoiB8nEsUfZ1Uzk1AYORAH+GEGObEk='; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lZ39DCQ81Y7wIAvaPqgzewFkLkRIGIMRkvIlZYTA79M=' 'sha256-Bb97RAqTKbm5VEWTXpg3H4jxPcXug0KISwJkj7v6/Ss=' 'sha256-y4wYACeDP2PHFaUP6n2RJT5/jJP8fnCMncu3VHnNLuk='; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Isoline: financial statements, measured precisely</title>
-<meta name="description" content="Open-source Python CLI for financial statement analysis. Piotroski F, Altman Z″ and Beneish M scores, quality metrics, DCF valuation and print-ready reports for any listed company.">
+<title>Isoline: financial statement analysis in Python | Piotroski, Altman, Beneish, DCF</title>
+<meta name="description" content="Open-source Python CLI and SDK for financial statement analysis. Get the Piotroski F-score, Altman Z-score, Beneish M-score, a DCF and a print-ready report for any listed company. No API key.">
 <link rel="canonical" href="https://isolinee.vercel.app/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Shubh Wade">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0A0A0A">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Isoline">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://isolinee.vercel.app/">
-<meta property="og:title" content="Isoline: financial statements, measured precisely">
-<meta property="og:description" content="Piotroski, Altman and Beneish scores, quality metrics, a DCF and print-ready reports from one command. Open source, no API key.">
+<meta property="og:title" content="Isoline: financial statement analysis in one line">
+<meta property="og:description" content="Piotroski, Altman and Beneish scores, a DCF and a print-ready report for any listed company, from one command. Open source, no API key.">
 <meta property="og:image" content="https://isolinee.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Isoline, open-source financial statement analysis in Python">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Isoline: financial statement analysis in one line">
+<meta name="twitter:description" content="Piotroski, Altman and Beneish scores, a DCF and a print-ready report for any listed company, from one command.">
+<meta name="twitter:image" content="https://isolinee.vercel.app/og.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function () {
     var d = document.documentElement;
-    try { var t = localStorage.getItem('isoline-theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
     d.classList.add('js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('static');
   })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Isoline","url":"https://isolinee.vercel.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows, Linux, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://isolinee.vercel.app/#website","url":"https://isolinee.vercel.app/","name":"Isoline","description":"Open-source financial statement analysis in Python","inLanguage":"en"},{"@type":"Person","@id":"https://isolinee.vercel.app/#author","name":"Shubh Wade","url":"https://github.com/shubhwade"},{"@type":"SoftwareApplication","@id":"https://isolinee.vercel.app/#software","name":"Isoline","alternateName":"isoline","url":"https://isolinee.vercel.app/","description":"Command-line tool, Python SDK and MCP server that calculates the Piotroski F-score, Altman Z-score, Beneish M-score, quality ratios and a discounted cash flow valuation from a listed company's financial statements.","applicationCategory":"FinanceApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.10.0","softwareRequirements":"Python 3.10 or newer","downloadUrl":"https://pypi.org/project/isoline/","installUrl":"https://pypi.org/project/isoline/","releaseNotes":"https://shubhwade.github.io/isoline/changelog/","softwareHelp":{"@type":"CreativeWork","url":"https://shubhwade.github.io/isoline/"},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"image":"https://isolinee.vercel.app/og.png","screenshot":"https://isolinee.vercel.app/sample-report.png","featureList":["Piotroski F-score","Altman Z-score","Beneish M-score","DuPont return on equity","Discounted cash flow valuation","Reverse DCF","Peer comparison","Stock screening","HTML and Excel reports","Power BI export","Python SDK","MCP server"],"author":{"@id":"https://isolinee.vercel.app/#author"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/shubhwade/isoline","https://pypi.org/project/isoline/"]},{"@type":"SoftwareSourceCode","name":"isoline","codeRepository":"https://github.com/shubhwade/isoline","programmingLanguage":"Python","runtimePlatform":"Python 3.10+","license":"https://opensource.org/license/mit","author":{"@id":"https://isolinee.vercel.app/#author"},"targetProduct":{"@id":"https://isolinee.vercel.app/#software"}}]}</script>
 <style>
 @font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2')}
 @font-face{font-family:'Inter Tight';font-weight:400;font-display:swap;src:url('/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'Inter Tight';font-weight:500;font-display:swap;src:url('/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
 @font-face{font-family:'Inter Tight';font-weight:600;font-display:swap;src:url('/fonts/inter-tight-latin-600-normal.woff2') format('woff2')}
-@font-face{font-family:'Inter Tight';font-weight:700;font-display:swap;src:url('/fonts/inter-tight-latin-700-normal.woff2') format('woff2')}
 
-:root, [data-theme="dark"] {
-  --bg: #0A0A0A;
-  --bg-2: #111111;
-  --bg-3: #1A1A1A;
-  --line: #222222;
-  --line-2: #333333;
-  --ink: #F4F4F2;
-  --ink-2: #A3A3A0;
-  --ink-3: #999995;
-  --signal: #FF4A1C;
-  --signal-ink: #FF5A2E;
-  --cell: 244, 244, 242;
-  --shadow: 0 40px 100px -30px rgba(0, 0, 0, .8);
-  color-scheme: dark;
-}
-[data-theme="light"] {
-  --bg: #FFFFFF;
-  --bg-2: #F5F5F3;
-  --bg-3: #EAEAE7;
-  --line: #E6E6E3;
-  --line-2: #D4D4D0;
-  --ink: #0A0A0A;
-  --ink-2: #525250;
-  --ink-3: #62625E;
-  --signal: #FF4A1C;
-  --signal-ink: #AF310E;
-  --cell: 10, 10, 10;
-  --shadow: 0 40px 100px -40px rgba(0, 0, 0, .35);
-  color-scheme: light;
-}
+/* Three grounds, one per act: ink for the analysis, paper for the report, signal for the finish.
+   The ground colours are registered so the page and the canvas cross-fade together. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #0A0A0A; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #F4F4F2; }
+@property --ink-2 { syntax: '<color>'; inherits: true; initial-value: #ABABA7; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #2B2B2B; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #FF4A1C; }
+:root, [data-ground="ink"] { --bg: #0A0A0A; --ink: #F4F4F2; --ink-2: #ABABA7; --line: #2B2B2B; --accent: #FF4A1C; --accent-text: #FF5A2E; }
+[data-ground="paper"] { --bg: #FFFFFF; --ink: #0A0A0A; --ink-2: #525250; --line: #DCDCD8; --accent: #FF4A1C; --accent-text: #B8340F; }
+[data-ground="signal"] { --bg: #FF4A1C; --ink: #0A0A0A; --ink-2: #1F0A04; --line: #C93208; --accent: #FFFFFF; --accent-text: #0A0A0A; }
+body, .nav { transition: --bg .6s ease, --ink .6s ease, --ink-2 .6s ease, --line .6s ease, --accent .6s ease; }
+
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 400 16px/1.6 "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  transition: background .3s, color .3s;
-}
-a { color: inherit; }
-img { display: block; max-width: 100%; }
-code, kbd { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: .92em; }
-::selection { background: var(--signal); color: #fff; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-.wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4.5vw, 72px); }
-.label { font: 500 11.5px/1.3 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-.label b { color: var(--signal-ink); font-weight: 500; }
-h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.045em; line-height: .95; }
-h2 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
-h3 { font-size: 1.5rem; letter-spacing: -.03em; line-height: 1.1; }
-.muted { color: var(--ink-2); }
-.sig { color: var(--signal-ink); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+img, svg { display: block; max-width: 100%; }
+code, pre, kbd, .mono { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: .93em; }
+h1, h2, h3, p, ul, ol, dl, dd, pre, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-weight: 600; letter-spacing: -.04em; line-height: .96; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+h3 { font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; }
+button { font: inherit; color: inherit; }
+::selection { background: #FF4A1C; color: #0A0A0A; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding-inline: max(clamp(18px, 4.5vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right)); }
+.soft { color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -60px; z-index: 99; background: #FF4A1C; color: #0A0A0A; padding: 12px 18px; }
+.skip:focus { top: 12px; }
 
-/* NAV */
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 60; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-.nav.solid { background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom-color: var(--line); }
-.nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; letter-spacing: -.035em; text-decoration: none; }
-.brand svg { width: 26px; height: 26px; border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2); }
-.brand i { font-style: normal; color: var(--signal-ink); }
-.nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; }
-.nav-links a { text-decoration: none; color: var(--ink-2); transition: color .2s; }
-.nav-links a:hover { color: var(--ink); }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2);
-  background: transparent; color: var(--ink); font: 500 14px/1 "Inter Tight", sans-serif; text-decoration: none; cursor: pointer;
-  transition: border-color .2s, background .2s, color .2s;
-}
-.btn:hover { border-color: var(--ink-2); }
-.btn svg { width: 16px; height: 16px; flex: none; }
-.btn-ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn-ink:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
-.icon-btn { width: 40px; padding: 0; }
+#field { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: 0; pointer-events: none; }
+main, footer { position: relative; z-index: 1; }
 
-/* HERO */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
-#ridges { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 38%, transparent 62%),
-              linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 22%, transparent 42%); }
-.hero-copy { position: relative; z-index: 2; width: 100%; padding-top: 110px; padding-bottom: 48px; pointer-events: none; }
-.hero-copy > * { pointer-events: auto; }
-.hero h1 { font-size: clamp(3.3rem, 10.5vw, 10rem); line-height: .86; letter-spacing: -.06em; margin: 22px 0 30px; }
-.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .07em; }
-.hero h1 .ln:nth-child(1) { margin-left: -.048em; }
-.hero h1 .ln:nth-child(2) { margin-left: -.020em; }
-.hero h1 .ln:nth-child(3) { margin-left: -.043em; }
-.hero h1 .w { display: inline-block; }
-.js:not(.static) .hero h1 .w { transform: translateY(108%); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
-.js:not(.static) .hero h1 .ln:nth-child(2) .w { transition-delay: .08s; }
-.js:not(.static) .hero h1 .ln:nth-child(3) .w { transition-delay: .16s; }
-.js.ready .hero h1 .w { transform: none; }
-.hero-row { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
-.hero-row p { max-width: 30rem; margin: 0; font-size: 1.15rem; color: var(--ink-2); }
-.js:not(.static) .fade { opacity: 0; transform: translateY(16px); transition: opacity .9s ease .45s, transform .9s cubic-bezier(.16, 1, .3, 1) .45s; }
-.js.ready .fade { opacity: 1; transform: none; }
-.cta { display: flex; gap: 10px; flex-wrap: wrap; }
-.install {
-  display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 7px 0 22px; border-radius: 999px;
-  background: var(--bg-2); border: 1px solid var(--line-2); color: var(--ink); cursor: pointer;
-  font: 500 15px/1 "IBM Plex Mono", monospace; transition: border-color .2s;
-}
-.install:hover { border-color: var(--ink-2); }
-.install .d { color: var(--ink-3); }
-.install .c { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); transition: background .2s, color .2s; }
-.install:hover .c { background: var(--signal); color: #fff; }
-.install svg { width: 15px; height: 15px; }
-.btn-lg { height: 52px; padding: 0 22px; font-size: 15px; }
+/* navigation */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--ink); background: color-mix(in srgb, var(--bg) 95%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding-top: env(safe-area-inset-top); }
+.nav .wrap { height: 64px; display: flex; align-items: center; gap: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 20px; letter-spacing: -.03em; text-decoration: none; margin-right: auto; }
+.brand svg { width: 28px; height: 28px; }
+.nav a:not(.brand):not(.btn) { font-size: 15px; text-decoration: none; padding: 12px 0; }
+.nav a:not(.brand):not(.btn):hover { text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 4px; background: transparent; color: var(--ink); font-weight: 500; font-size: 15px; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn svg { width: 17px; height: 17px; flex: none; }
+.install { min-height: 56px; padding: 0 20px; gap: 18px; background: var(--ink); color: var(--bg); font: 500 16px/1 "IBM Plex Mono", ui-monospace, monospace; }
+.install:hover { background: var(--accent); border-color: var(--accent); color: #0A0A0A; }
+.big { min-height: 56px; padding: 0 22px; font-size: 16px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.tape { position: relative; z-index: 2; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); overflow: hidden; white-space: nowrap; }
-.tape-track { display: inline-flex; animation: tape 52s linear infinite; }
-.tape:hover .tape-track { animation-play-state: paused; }
-.tape span { display: inline-flex; gap: 10px; align-items: baseline; padding: 15px 28px; border-right: 1px solid var(--line); font: 500 13px/1 "IBM Plex Mono", monospace; color: var(--ink-3); }
-.tape span b { color: var(--ink); font-weight: 500; }
-.tape span em { font-style: normal; color: var(--signal-ink); }
-@keyframes tape { to { transform: translateX(-50%); } }
+/* scroll story: each beat pins its stage while the lines work */
+.beat { position: relative; height: 270svh; scroll-margin-top: calc(-84px - 100svh); }
+.stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; overflow: hidden; }
+.duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 104px); align-items: center; }
+.duo.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.say p { margin-top: 22px; max-width: 31rem; font-size: 1.12rem; color: var(--ink-2); }
+.say code { color: var(--ink); }
+.slot { position: relative; min-width: 0; }
 
-/* SCROLL SCENES */
-.scene { position: relative; }
-.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
-.scene-grid { width: 100%; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
-.step-count { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
-.bar { flex: 1; max-width: 180px; height: 2px; background: var(--line-2); position: relative; overflow: hidden; }
-.bar i { position: absolute; inset: 0; background: var(--signal); transform-origin: left; transform: scaleX(var(--p, 1)); }
-.step-txt { display: grid; }
-.step-txt > div { grid-area: 1 / 1; transition: opacity .5s, transform .6s cubic-bezier(.16, 1, .3, 1); }
-.js .step-txt > div { opacity: 0; transform: translateY(18px); pointer-events: none; }
-.js .step-txt > div.on { opacity: 1; transform: none; pointer-events: auto; }
-.step-txt h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin: 0 0 20px; }
-.step-txt p { color: var(--ink-2); font-size: 1.08rem; max-width: 28rem; margin: 0; }
-.step-txt code { color: var(--ink); }
+.hero { height: 230svh; }
+.hero .stage { justify-content: flex-end; padding-bottom: clamp(28px, 6svh, 64px); }
+.hero h1 { font-size: clamp(3.1rem, min(9.2vw, 16.5svh), 9.4rem); line-height: .9; letter-spacing: -.045em; }
+.hero h1 span { display: block; }
+.hero h1 .one { width: fit-content; }
+.hero .lede { margin-top: 28px; max-width: 35rem; font-size: 1.18rem; }
+.hero .cta { margin-top: 28px; }
+.hero .meta { margin-top: 20px; font-size: 15px; color: var(--ink-2); }
+.hero .define { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6svh, 64px); opacity: 0; pointer-events: none; }
+.hero .define p { font-weight: 500; font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.18; letter-spacing: -.02em; max-width: 25ch; }
 
-.panel-stack { position: relative; height: min(620px, 74svh); }
-.panel {
-  position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2);
-  padding: 28px; overflow: hidden; display: flex; flex-direction: column;
-  transition: opacity .55s ease, transform .7s cubic-bezier(.16, 1, .3, 1), filter .55s;
-}
-.js .panel { opacity: 0; transform: translateY(40px) scale(.97); filter: blur(6px); pointer-events: none; }
-.js .panel.on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
-.js .panel.past { transform: translateY(-40px) scale(.97); }
-.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger th, .ledger td { padding: 0; height: clamp(38px, 6.1svh, 56px); text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ledger th:first-child, .ledger td:first-child { text-align: left; }
+.ledger thead th { color: var(--ink-2); font-size: 15px; }
+.ledger tbody th { color: var(--ink-2); }
+.ledger td { font-size: clamp(1rem, 1.5vw, 1.35rem); color: var(--ink-2); }
+.ledger td:nth-child(2) { color: var(--ink); font-weight: 500; }
+.js:not(.static) .ledger td, .js:not(.static) .ledger tbody th { opacity: .1; transition: opacity .28s; }
+.js:not(.static) .ledger tr.in > * { opacity: 1; }
+html:not(.js) .ledger tr > * { border-bottom: 1px solid var(--line); }
 
-/* no JS or reduced motion: scenes become ordinary stacked sections showing final states */
-html:not(.js) .scene, .static .scene { height: auto !important; }
-html:not(.js) .stage, .static .stage { position: relative; height: auto; padding: 110px 0; overflow: visible; }
-html:not(.js) .panel-stack, .static .panel-stack { height: auto; display: grid; gap: 16px; }
-html:not(.js) .panel, .static .panel { position: relative; inset: auto; min-height: 580px; opacity: 1; transform: none; filter: none; pointer-events: auto; }
-.static .step-txt { gap: 36px; }
-.static .step-txt > div { grid-area: auto; opacity: 1; transform: none; }
-html:not(.js) .step-txt { gap: 36px; }
-html:not(.js) .step-txt > div { grid-area: auto; }
-.static .step-count, html:not(.js) .step-count { display: none; }
-.static .paper, html:not(.js) .paper { height: 640px; transform: none; }
+.rings { height: min(74svh, 46vw, 680px); display: grid; place-items: center; }
+.rings b { font-weight: 600; font-size: clamp(4rem, 8.4vw, 7.6rem); line-height: 1; letter-spacing: -.05em; }
+.tests { margin-top: 30px; }
+.tests li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 7px 0; color: var(--ink-2); transition: opacity .3s, color .3s; }
+.tests li span:last-child { font-variant-numeric: tabular-nums; }
+.js:not(.static) .tests li { opacity: .32; }
+.js:not(.static) .tests li.on { opacity: 1; color: var(--ink); }
+.tests li.now span:last-child { color: var(--accent-text); }
 
-/* ledger */
-.ledger { width: 100%; border-collapse: collapse; font: 400 13.5px/1 "IBM Plex Mono", monospace; }
-.ledger th { text-align: right; font-weight: 500; color: var(--ink-3); padding: 0 0 12px; font-size: 11.5px; letter-spacing: .06em; }
-.ledger th:first-child, .ledger td:first-child { text-align: left; font-family: "Inter Tight", sans-serif; font-size: 14px; color: var(--ink-2); }
-.ledger td { padding: 11px 0; border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.ledger tr { transition: opacity .4s, transform .5s cubic-bezier(.16, 1, .3, 1); }
-.js:not(.static) .ledger tbody tr { opacity: 0; transform: translateX(24px); }
-.js:not(.static) .ledger tbody tr.in { opacity: 1; transform: none; }
-.ledger td.hl { color: var(--ink); }
+.topline { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+.topline p { font-size: 1.12rem; color: var(--ink-2); max-width: 32rem; }
+.ruler { height: min(36svh, 330px); margin-top: clamp(24px, 5svh, 56px); }
+.ruler output { position: absolute; left: 0; top: 0; font-weight: 600; font-size: clamp(3rem, 6.4vw, 5.8rem); line-height: 1; letter-spacing: -.045em; transform: translateX(var(--x, 78.7%)); width: 100%; pointer-events: none; }
+.ruler output span { display: inline-block; padding-left: 14px; }
+.ruler-scale { position: relative; height: 28px; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+.ruler-scale span { position: absolute; white-space: nowrap; }
+.sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(16px, 4svh, 40px); }
+.sum li { color: var(--ink-2); font-size: 15px; transition: opacity .3s; }
+.sum b { display: block; font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.8rem); letter-spacing: -.02em; color: var(--ink); }
+.js:not(.static) .sum li { opacity: .25; }
+.js:not(.static) .sum li.on { opacity: 1; }
 
-/* piotroski */
-.fscore { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; flex: 1; }
-.fbig { font: 600 clamp(7rem, 14vw, 12rem)/.8 "Inter Tight", sans-serif; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
-.fbig small { font-size: .28em; color: var(--ink-3); letter-spacing: -.02em; margin-left: 6px; }
-.signals { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.signals li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; color: var(--ink-3); padding: 8px 0; border-bottom: 1px dashed var(--line); transition: color .3s; }
-.signals li .box { width: 16px; height: 16px; border: 1.5px solid var(--line-2); border-radius: 4px; display: grid; place-items: center; transition: background .25s, border-color .25s, transform .35s cubic-bezier(.3, 1.8, .4, 1); }
-.signals li .box svg { width: 11px; height: 11px; color: #fff; opacity: 0; transition: opacity .2s; }
-.signals li .grp { font: 500 10.5px/1 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-.signals li.on, html:not(.js) .signals li, .static .signals li { color: var(--ink); }
-.signals li.on .box, html:not(.js) .signals li .box, .static .signals li .box { background: var(--signal); border-color: var(--signal); }
-.signals li.on .box { transform: scale(1.1); }
-.signals li.on .box svg, html:not(.js) .signals li .box svg, .static .signals li .box svg { opacity: 1; }
+.flow { height: min(54svh, 520px); margin-top: clamp(20px, 4svh, 44px); }
+.flow .tag { position: absolute; left: var(--l); top: 0; transform: translate(-50%, -50%); background: var(--bg); padding: 0 10px; font-size: 15px; line-height: 1.3; white-space: nowrap; color: var(--ink-2); }
+.flow .tag b { font-weight: 500; color: var(--ink); }
+.flow .hole { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; width: min(420px, 74vw); }
+.flow .hole b { display: block; font-weight: 600; font-size: clamp(3.4rem, 7vw, 6.4rem); letter-spacing: -.05em; line-height: .95; }
+.flow .hole span { display: block; font-size: 15px; color: var(--ink-2); }
 
-/* altman gauge */
-.gauge-wrap { flex: 1; display: grid; place-items: center; position: relative; min-height: 0; }
-.gauge { width: 100%; max-width: 520px; max-height: 100%; overflow: visible; }
-.gauge .zone { fill: none; stroke-width: 26; }
-.gauge text { font: 500 11px "IBM Plex Mono", monospace; fill: var(--ink-3); letter-spacing: .06em; }
-.zread { position: absolute; left: 0; right: 0; bottom: 2%; text-align: center; }
-.zread b { display: block; font: 600 clamp(3.6rem, 7vw, 5.6rem)/.9 "Inter Tight", sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-.zread span { font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--signal-ink); }
+.fan { height: min(56svh, 520px); }
+@media (max-width: 520px) { .fan .end { font-size: 14px !important; } }
+.fan .end { position: absolute; right: 0; top: 0; font-size: 15px; line-height: 1; white-space: nowrap; color: var(--ink-2); }
+.fan .end b { color: var(--ink); font-weight: 500; }
+.years { display: flex; justify-content: space-between; margin-top: 12px; padding-right: var(--pad, 118px); font-size: 15px; color: var(--ink-2); }
+.price { margin-top: 32px; }
+.price label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 500; }
+.price output { font-variant-numeric: tabular-nums; }
+.price .ans { display: flex; align-items: baseline; gap: 14px; margin-top: 14px; }
+.price .ans output { font-weight: 600; font-size: clamp(3rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.price .ans span { color: var(--ink-2); max-width: 11rem; line-height: 1.3; }
+.price .band { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: grab; touch-action: pan-y; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+input[type=range]::-moz-range-track { height: 1px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 34px; margin-top: -17px; background: var(--accent); border: 0; border-radius: 2px; }
+input[type=range]::-moz-range-thumb { width: 14px; height: 34px; background: var(--accent); border: 0; border-radius: 2px; }
+html:not(.js) .price { display: none; }
 
-/* withheld */
-.withheld { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
-.na-row { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
-.na-row .metric { font-size: 1.1rem; color: var(--ink-2); min-width: 9.5rem; }
-.na-val { position: relative; display: inline-block; font: 600 clamp(3.2rem, 7vw, 5.2rem)/.9 "Inter Tight", sans-serif; letter-spacing: -.05em; }
-.na-val .zero { position: relative; color: var(--ink-3); opacity: calc(1 - var(--na, 1)); }
-.na-val .zero::after { content: ""; position: absolute; left: -4%; top: 50%; height: 6px; width: 108%; background: var(--signal); transform-origin: left; transform: scaleX(var(--strike, 1)); }
-.na-val .na { position: absolute; left: 0; top: 0; color: var(--ink); opacity: var(--na, 1); transform: translateY(calc((1 - var(--na, 1)) * 30px)); }
-.note { font: 400 13px/1.65 "IBM Plex Mono", monospace; color: var(--ink-3); border-left: 2px solid var(--signal); padding-left: 14px; }
+.sheet { height: min(78svh, 780px); width: 100%; max-width: 640px; margin-inline: auto; }
+.sheet div { position: absolute; inset: 1px; overflow: hidden; background: #fff; }
+.sheet img { width: 100%; height: auto; transform: translateY(calc(var(--scroll, 0) * -1px)); }
+.js:not(.static) .sheet div { opacity: var(--show, 0); }
+html:not(.js) .sheet { outline: 1px solid var(--line); }
+.points { margin-top: 30px; display: grid; gap: 14px; }
+.points li { color: var(--ink-2); }
+.points b { color: var(--ink); font-weight: 600; }
 
-/* DCF */
-.dcf-chart { flex: 1; position: relative; min-height: 0; }
-.dcf-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dcf-chart text { font: 500 11px "IBM Plex Mono", monospace; fill: var(--ink-3); }
-.dcf-chart .val { fill: var(--ink); font-size: 12px; }
-.dcf-sum { display: flex; gap: 32px; align-items: baseline; flex-wrap: wrap; margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
-.dcf-sum .big { font: 600 clamp(2.4rem, 5vw, 3.6rem)/.95 "Inter Tight", sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.dcf-sum .lbl { font: 500 11px/1.4 "IBM Plex Mono", monospace; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
-.grid-sens { display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); gap: 6px; font: 500 13px/1 "IBM Plex Mono", monospace; flex: 1; align-content: center; perspective: 800px; }
-.grid-sens .hd { color: var(--ink-3); font-size: 11px; display: grid; place-items: center; min-height: 30px; }
-.grid-sens .rh { place-items: center start; }
-.cell { min-height: 62px; border-radius: 10px; display: grid; place-items: center; color: var(--ink); background: rgba(var(--cell), var(--a)); transition: transform .6s cubic-bezier(.16, 1, .3, 1), opacity .4s; font-variant-numeric: tabular-nums; }
-.cell.dark { color: var(--bg); }
-[data-theme="light"] .cell.dark { background: rgba(var(--cell), max(.60, var(--a))); }
-.cell.base { background: var(--signal); color: #101010; box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 30%, transparent); }
-.js:not(.static) .cell { transform: rotateX(90deg); opacity: 0; }
-.js:not(.static) .cell.in { transform: none; opacity: 1; }
-.scen { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
-.scen span { flex: 1; min-width: 120px; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; font: 500 11px/1.5 "IBM Plex Mono", monospace; color: var(--ink-3); letter-spacing: .04em; }
-.scen span b { display: block; font: 600 1.6rem/1.1 "Inter Tight", sans-serif; color: var(--ink); letter-spacing: -.04em; }
-.scen span.base { border-color: var(--signal); }
-.scen span.base b { color: var(--signal-ink); }
+/* reference sections */
+.solid { background: var(--bg); color: var(--ink); padding: clamp(88px, 12vw, 176px) 0; }
+.solid + .solid[data-ground="paper"] { padding-top: 0; }
+.solid[data-ground="ink"] { padding-top: clamp(88px, 12vw, 176px) !important; }
+.open { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 5vw, 80px); align-items: end; margin-bottom: clamp(36px, 5vw, 72px); }
+.open p { color: var(--ink-2); font-size: 1.12rem; max-width: 34rem; }
 
-/* REPORT */
-.report-grid { padding-top: 64px; width: 100%; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: center; }
-.paper {
-  position: relative; width: 100%; height: min(76svh, 760px); border-radius: 0; overflow: hidden; background: #fff;
-  /* one printed sheet: square corners, a hairline edge and a soft drop shadow */
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 40px 80px -40px rgba(0, 0, 0, .6);
-  transform: perspective(1800px) rotateX(calc(var(--tilt, 0) * 1deg)) rotateY(calc(var(--tilt, 0) * -1.2deg));
-}
-.paper-bar { height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: #fff; border-bottom: 1px solid #1a1a1a; }
-.paper-bar span { font: 500 11px/1 "IBM Plex Mono", monospace; color: #1a1a1a; letter-spacing: .02em; }
-.paper-bar span + span { color: #6F6F68; font-weight: 400; }
-.paper-view { position: absolute; inset: 34px 0 0 0; overflow: hidden; background: #fff; }
-.paper-view img { width: 100%; height: auto; transform: translateY(calc(var(--scroll, 0) * -1px)); will-change: transform; }
-.feats { list-style: none; padding: 0; margin: 34px 0 0; display: grid; border-top: 1px solid var(--line); }
-.feats li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 46px minmax(0, 1fr); color: var(--ink-2); font-size: 15px; transition: color .3s; }
-.feats li span:first-child { font: 500 12px/1.8 "IBM Plex Mono", monospace; color: var(--ink-3); transition: color .3s; }
-.feats li b { color: var(--ink); font-weight: 600; }
-.feats li.on span:first-child { color: var(--signal-ink); }
-
-/* SECTIONS */
-.block { padding: 140px 0; position: relative; }
-.head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; align-items: end; margin-bottom: 64px; }
-.head h2 { margin-top: 20px; }
-.head p { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
-.js:not(.static) .rv { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s cubic-bezier(.16, 1, .3, 1); }
-.js:not(.static) .rv.in { opacity: 1; transform: none; }
-
-/* commands */
-.term { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg-2); }
-.term-tabs { display: flex; gap: 2px; padding: 8px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-.term-tab { border: 0; background: transparent; color: var(--ink-3); font: 500 13.5px/1 "IBM Plex Mono", monospace; padding: 11px 16px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: color .2s, background .2s; }
-.term-tab:hover { color: var(--ink); }
-.term-tab[aria-selected="true"] { background: var(--bg-3); color: var(--ink); }
-.term-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); min-height: 390px; }
-.term-out { margin: 0; padding: 26px 64px 26px 28px; font: 400 13.5px/1.75 "IBM Plex Mono", monospace; color: var(--ink-2); white-space: pre; overflow-x: auto; border-right: 1px solid var(--line); position: relative; }
-.term-out .p { color: var(--ink-3); }
-.term-out .c { color: var(--ink); }
-.term-out .f { color: var(--signal-ink); }
-.caret { display: inline-block; width: 8px; height: 16px; background: var(--signal); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+.cmds { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.cmds li + li { border-top: 1px solid var(--line); }
+.cmds li button { display: block; width: 100%; padding: 17px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.cmds li code { display: block; font-weight: 500; font-size: 1rem; overflow-wrap: anywhere; }
+.cmds li span { display: block; margin-top: 3px; color: var(--ink-2); font-size: 16px; }
+.cmds li button:hover code, .cmds li button[aria-pressed=true] code { color: var(--accent-text); }
+.term { position: sticky; top: 92px; background: #0A0A0A; color: #F4F4F2; min-height: 500px; display: flex; flex-direction: column; }
+.term pre { flex: 1; padding: 28px clamp(18px, 2.4vw, 32px); font-size: clamp(12px, 1.05vw, 15px); line-height: 1.7; overflow-x: auto; color: #ABABA7; }
+.term pre b { font-weight: 500; color: #F4F4F2; }
+.term pre i { font-style: normal; color: #FF5A2E; }
+.term .foot { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px clamp(18px, 2.4vw, 32px); border-top: 1px solid #2B2B2B; font-size: 14px; color: #ABABA7; }
+.term .foot .btn { --ink: #F4F4F2; --bg: #0A0A0A; flex: none; }
+.caret { display: inline-block; width: .55em; height: 1.1em; background: #FF4A1C; vertical-align: -.2em; animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.term-side { padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; }
-.term-side h3 { font-size: 1.35rem; }
-.term-side p { margin: 0; color: var(--ink-2); font-size: 15px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.chip { font: 500 11.5px/1 "IBM Plex Mono", monospace; border: 1px solid var(--line-2); color: var(--ink-2); padding: 7px 10px; border-radius: 999px; }
-.copy-mini { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink-3); display: grid; place-items: center; cursor: pointer; }
-.copy-mini:hover { color: var(--ink); border-color: var(--ink-3); }
-.copy-mini svg { width: 14px; height: 14px; }
 
-/* mcp */
-.mcp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
-.code { position: relative; margin: 26px 0 0; padding: 22px 60px 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); font: 400 13.5px/1.75 "IBM Plex Mono", monospace; color: var(--ink-2); white-space: pre; overflow-x: auto; }
-.code .s { color: var(--ink); }
-.code .a { color: var(--signal-ink); }
-.code .cm { color: var(--ink-3); }
-.chat { display: grid; gap: 12px; }
-.msg { max-width: 90%; padding: 15px 18px; border-radius: 18px; font-size: 15px; transition: opacity .5s, transform .6s cubic-bezier(.16, 1, .3, 1); }
-.js:not(.static) .msg { opacity: 0; transform: translateY(14px) scale(.98); }
-.js:not(.static) .msg.in { opacity: 1; transform: none; }
-.msg.you { justify-self: end; background: var(--ink); color: var(--bg); border-bottom-right-radius: 6px; }
-.msg.ai { border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2); border-bottom-left-radius: 6px; }
-.msg .tool { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font: 500 11.5px/1.3 "IBM Plex Mono", monospace; color: var(--ink-3); }
-.msg .tool::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 22%, transparent); }
+.metrics { width: 100%; border-collapse: collapse; text-align: left; }
+.metrics th, .metrics td { padding: 20px 24px 20px 0; border-top: 1px solid var(--line); vertical-align: top; font-weight: 400; color: var(--ink-2); }
+.metrics thead th { border: 0; padding-top: 0; font-size: 15px; }
+.metrics tbody th { color: var(--ink); font-weight: 600; font-size: 1.18rem; letter-spacing: -.015em; width: 24%; }
+.metrics td:last-child { width: 36%; padding-right: 0; }
+.metrics code { color: var(--ink); font-size: 14px; line-height: 1.65; }
 
-/* final */
-.final { position: relative; padding: 180px 0 160px; overflow: hidden; border-top: 1px solid var(--line); text-align: center; }
-#ridges2 { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; }
-.final .wrap { position: relative; }
-.final h2 { font-size: clamp(3rem, 9vw, 8rem); line-height: .88; letter-spacing: -.06em; margin: 22px auto 26px; max-width: 11ch; }
-.final p { color: var(--ink-2); max-width: 30rem; margin: 0 auto 38px; font-size: 1.08rem; }
-.final .cta { justify-content: center; }
-.magnet { transition: transform .35s cubic-bezier(.16, 1, .3, 1), border-color .2s, background .2s, color .2s; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 96px); }
+.pair p { margin-top: 12px; color: var(--ink-2); }
+.code { position: relative; margin-top: 26px; padding: 24px 0 0; border-top: 1px solid var(--line); overflow-x: auto; font-size: 15px; line-height: 1.75; color: var(--ink-2); }
+.code b { font-weight: 500; color: var(--ink); }
+.code i { font-style: normal; color: var(--accent-text); }
+.pair .cta { margin-top: 26px; }
 
-footer { border-top: 1px solid var(--line); padding: 56px 0 40px; font-size: 14px; color: var(--ink-3); }
-.foot { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 32px; }
-.foot h3 { margin: 0 0 14px; font: 500 11.5px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
-.foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.foot a { text-decoration: none; }
-.foot a:hover { color: var(--ink); }
-.legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 15px; height: 15px; margin-top: 6px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details > :not(summary) { max-width: 46rem; padding-bottom: 26px; color: var(--ink-2); }
 
-.toast { position: fixed; left: 50%; bottom: 26px; z-index: 90; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 999px; font: 500 13px/1 "Inter Tight", sans-serif; transition: opacity .25s, transform .35s cubic-bezier(.16, 1, .3, 1); }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-.progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; background: var(--signal); transform-origin: left; transform: scaleX(0); z-index: 70; }
+.finale { height: 220svh; }
+.finale .stage { justify-content: flex-end; padding-bottom: clamp(32px, 7svh, 80px); }
+.finale h2 { font-size: clamp(3.1rem, min(9.2vw, 17svh), 9.4rem); line-height: .9; letter-spacing: -.045em; max-width: 9ch; }
+.finale .cta { margin-top: 34px; }
+.finale p { margin-top: 22px; max-width: 32rem; font-size: 1.12rem; }
+.finale .install:hover { color: #0A0A0A; }
 
-@media (max-width: 980px) {
-  .scene-grid, .report-grid, .head, .mcp { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .js:not(.static) .stage { align-items: flex-start; padding-top: 84px; }
-  .step-txt h2 { font-size: clamp(2rem, 8vw, 3rem); margin-bottom: 10px; }
-  .step-txt p { font-size: .98rem; }
-  .step-count { margin-bottom: 14px; }
-  .panel-stack { height: calc(100svh - 340px); min-height: 380px; }
-  .panel { padding: 20px; }
-  .fscore { grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
-  .fbig { font-size: 4.6rem; }
-  .signals li { padding: 3px 0; font-size: 13px; }
-  .grid-sens { grid-template-columns: 46px repeat(5, minmax(0, 1fr)); gap: 4px; font-size: 11px; }
-  .cell { min-height: 44px; border-radius: 7px; }
-  .report-grid .feats { display: none; }
-  .report-grid h2 { font-size: clamp(2rem, 8vw, 3rem); }
-  .report-grid p { font-size: .98rem !important; margin-top: 12px !important; }
-  .paper { height: calc(100svh - 330px); min-height: 340px; }
-  .term-body { grid-template-columns: minmax(0, 1fr); }
-  .term-out { border-right: 0; border-bottom: 1px solid var(--line); min-height: 300px; }
-  .foot { grid-template-columns: 1fr 1fr; }
-  .block { padding: 100px 0; }
+footer { background: var(--bg); color: var(--ink); padding: 72px 0 calc(40px + env(safe-area-inset-bottom)); }
+.foot-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 36px; }
+footer h3 { font-size: 16px; letter-spacing: 0; margin-bottom: 8px; }
+footer li a { display: inline-block; padding: 7px 0; text-decoration: none; color: var(--ink-2); }
+footer li a:hover { color: var(--ink); text-decoration: underline; }
+footer p { max-width: 26rem; color: var(--ink-2); }
+.legal { margin-top: 56px; font-size: 15px; max-width: none; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 60; transform: translate(-50%, 90px); background: #FFFFFF; color: #0A0A0A; padding: 14px 20px; border-radius: 4px; font-weight: 500; font-size: 15px; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); visibility: hidden; transition: transform .4s cubic-bezier(.16, 1, .3, 1), visibility 0s .4s; }
+.toast.show { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
+
+/* no scripting or reduced motion: ordinary sections, every result already on the page */
+html:not(.js) .beat, .static .beat { height: auto; scroll-margin-top: -84px; }
+html:not(.js) .stage, .static .stage { position: relative; height: auto; min-height: 100svh; padding-block: 104px 64px; }
+html:not(.js) :is(.tag, .end, .years) { display: none; }
+html:not(.js) .define, .static .define { display: none; }
+.static .caret { animation: none; }
+.static *, .static *::after { transition: none !important; }
+
+@media (max-width: 1080px) { .nav a.opt { display: none; } }
+@media (max-width: 860px) {
+  .duo, .duo.flip, .topline, .open, .cmds, .pair { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .stage { padding-top: 76px; }
+  .say p, .topline p, .open p { font-size: 1rem; margin-top: 12px; }
+  h2 { font-size: clamp(2.05rem, 9vw, 3.4rem); }
+  .beat h2 { font-size: clamp(1.95rem, 8.4vw, 3.2rem); }
+  .hero .stage { justify-content: flex-start; padding-top: 92px; }
+  .hero h1 { font-size: clamp(2.7rem, 13.4vw, 6rem); }
+  .hero .lede { font-size: 1.04rem; margin-top: 18px; }
+  .hero .cta { margin-top: 20px; }
+  .hero .meta { margin-top: 14px; }
+  .ledger th, .ledger td { height: clamp(32px, 5.4svh, 46px); }
+  .ledger { font-size: 15px; }
+  .ledger td { font-size: 15px; }
+  .duo.flip .slot { order: 2; }
+  .rings { height: min(38svh, 84vw); }
+  .rings b { font-size: clamp(3rem, 14vw, 5rem); }
+  .tests { margin-top: 14px; }
+  .tests li { padding: 2.5px 0; font-size: 15px; line-height: 1.4; }
+  .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+  .ruler { height: 28svh; }
+  .ruler output span { padding-left: 0; }
+  .finale h2 { font-size: clamp(2.7rem, 13.4vw, 6rem) !important; }
+  .fan { height: 32svh; }
+  .price { margin-top: 12px; }
+  .price .ans { margin-top: 2px; }
+  .years { margin-top: 6px; }
+  .sheet { height: 50svh; max-width: 420px; }
+  .points { display: none; }
+  .term { position: relative; top: 0; order: -1; min-height: 420px; }
+  .metrics thead { display: none; }
+  .metrics tr { display: block; border-top: 1px solid var(--line); padding: 20px 0; }
+  .metrics tbody th, .metrics td, .metrics td:last-child { display: block; width: auto; padding: 0 0 8px; border: 0; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid > :first-child { grid-column: 1 / -1; }
 }
-@media (max-width: 720px) {
-  .wrap { padding: 0 16px; }
-  .nav-links a:not(.btn) { display: none; }
-  .nav-links { gap: 8px; }
-  .js:not(.static) .hero h1 .w, .js:not(.static) .hero .fade { transform:none; opacity:1; transition:none; }
-  .hero h1 { margin: 16px 0 22px; }
-  .ledger { font-size: 12px; }
-  .ledger td { padding: 8px 0; }
-  .ledger th:nth-child(4), .ledger td:nth-child(4), .ledger th:nth-child(5), .ledger td:nth-child(5) { display: none; }
-  .scen span { min-width: 88px; padding: 10px; }
-  .scen span b { font-size: 1.2rem; }
-  .install { font-size: 14px; }
-  .tape span { padding: 12px 18px; }
-  .na-row .metric { min-width: 0; width: 100%; }
-  .dcf-sum { gap: 20px; }
-  .term-out { font-size: 12px; padding: 20px 56px 20px 18px; }
+@media (max-width: 520px) {
+  .nav .wrap { gap: 14px; }
+  .nav a.mid { display: none; }
+  .ledger, .ledger td { font-size: 14.5px; }
+  .flow .tag { font-size: 13.5px; padding: 0 6px; }
+  .install { width: 100%; justify-content: space-between; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tape-track, .caret { animation: none; }
-}
-.research {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin:42px 0}
-.research .ledger tbody tr {opacity:1 !important;transform:none !important}
-.research article {border-top:1px solid var(--line-2);padding-top:24px}
-.research p, .research details {color:var(--ink-2)}
-.research a, .research summary {cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.research summary {padding:8px 0}
+@media (max-width: 860px) and (max-height: 740px) { .stage { padding-top: 68px; } .say > p:first-of-type, .topline p, .hero .meta { display: none; } .hero .stage { padding-top: 78px; } .ledger th, .ledger td { height: 34px; } .rings { height: 36svh; } }
+@media (max-height: 700px) and (min-width: 861px) { .tests li { padding: 3px 0; font-size: 15px; } .tests { margin-top: 16px; } .points { gap: 8px; margin-top: 18px; } h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); } }
 </style>
 </head>
-<body>
+<body data-ground="ink">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 128 128"><defs><clipPath id="mc"><rect width="128" height="128" rx="28"/></clipPath></defs><g clip-path="url(#mc)"><rect width="128" height="128" rx="28" fill="#0A0A0A"/><g fill="none" stroke-linejoin="round"><path d="M127.22 71.00C127.63 74.07 127.71 77.25 127.41 80.36C127.12 83.48 126.43 86.63 125.45 89.67C124.48 92.71 123.13 95.72 121.55 98.58C119.97 101.45 118.08 104.25 115.97 106.88C113.85 109.50 111.47 112.04 108.85 114.32C106.24 116.60 103.35 118.76 100.27 120.56C97.19 122.36 93.82 123.95 90.37 125.12C86.93 126.30 83.23 127.14 79.60 127.62C75.97 128.10 72.20 128.16 68.60 127.99C65.00 127.83 61.41 127.26 58.00 126.63C54.59 126.00 51.31 125.09 48.11 124.21C44.91 123.32 41.86 122.33 38.80 121.34C35.74 120.35 32.75 119.36 29.73 118.27C26.71 117.17 23.66 116.09 20.67 114.77C17.68 113.45 14.63 112.05 11.80 110.36C8.96 108.67 6.14 106.78 3.64 104.64C1.15 102.51 -1.19 100.10 -3.16 97.54C-5.13 94.99 -6.82 92.18 -8.18 89.32C-9.54 86.45 -10.57 83.40 -11.31 80.35C-12.06 77.30 -12.50 74.14 -12.66 71.00C-12.82 67.86 -12.71 64.66 -12.26 61.52C-11.82 58.38 -11.10 55.21 -10.00 52.18C-8.91 49.15 -7.47 46.13 -5.70 43.35C-3.92 40.57 -1.75 37.90 0.65 35.50C3.05 33.11 5.83 30.93 8.70 29.00C11.57 27.08 14.72 25.42 17.87 23.94C21.01 22.46 24.30 21.24 27.57 20.12C30.84 19.00 34.15 18.06 37.49 17.22C40.83 16.38 44.19 15.64 47.61 15.10C51.03 14.55 54.51 14.10 58.00 13.95C61.49 13.80 65.08 13.82 68.56 14.20C72.04 14.58 75.57 15.25 78.89 16.23C82.20 17.21 85.45 18.56 88.45 20.09C91.44 21.63 94.25 23.50 96.86 25.44C99.46 27.38 101.83 29.55 104.09 31.74C106.35 33.93 108.41 36.22 110.41 38.56C112.41 40.91 114.30 43.30 116.08 45.79C117.85 48.29 119.58 50.85 121.06 53.55C122.54 56.24 123.94 59.06 124.97 61.96C125.99 64.87 126.82 67.93 127.22 71.00Z" stroke="#FFFFFF" stroke-width="5.5" opacity="0.44"/><path d="M110.16 66.00C110.38 68.13 110.38 70.34 110.13 72.49C109.89 74.65 109.39 76.83 108.68 78.92C107.98 81.02 107.04 83.09 105.93 85.07C104.82 87.04 103.50 88.97 102.03 90.78C100.56 92.58 98.90 94.32 97.09 95.89C95.28 97.46 93.29 98.94 91.17 100.20C89.05 101.45 86.74 102.56 84.38 103.42C82.02 104.27 79.49 104.91 76.99 105.31C74.50 105.72 71.91 105.86 69.41 105.84C66.91 105.83 64.41 105.56 62.00 105.21C59.59 104.87 57.26 104.34 54.97 103.79C52.69 103.23 50.49 102.58 48.31 101.90C46.12 101.22 43.98 100.50 41.85 99.69C39.72 98.88 37.58 98.04 35.52 97.05C33.45 96.06 31.37 94.99 29.43 93.74C27.50 92.49 25.61 91.10 23.93 89.56C22.25 88.02 20.69 86.31 19.37 84.50C18.05 82.70 16.92 80.73 16.01 78.73C15.10 76.73 14.41 74.61 13.92 72.49C13.43 70.37 13.14 68.17 13.06 66.00C12.97 63.83 13.08 61.61 13.40 59.44C13.73 57.28 14.25 55.09 15.02 53.00C15.78 50.91 16.78 48.83 17.99 46.90C19.20 44.97 20.68 43.11 22.30 41.43C23.93 39.75 25.80 38.20 27.75 36.83C29.70 35.45 31.84 34.24 33.99 33.16C36.15 32.08 38.41 31.17 40.67 30.35C42.94 29.52 45.26 28.83 47.59 28.23C49.93 27.63 52.30 27.12 54.70 26.75C57.10 26.38 59.55 26.10 62.00 26.01C64.45 25.93 66.95 25.98 69.39 26.26C71.82 26.54 74.29 27.02 76.61 27.69C78.94 28.37 81.22 29.29 83.33 30.33C85.45 31.38 87.45 32.64 89.31 33.97C91.18 35.30 92.89 36.79 94.50 38.31C96.12 39.83 97.60 41.44 99.01 43.09C100.42 44.75 101.74 46.45 102.96 48.22C104.17 50.00 105.32 51.83 106.30 53.74C107.27 55.65 108.16 57.64 108.81 59.68C109.45 61.73 109.94 63.87 110.16 66.00Z" stroke="#FFFFFF" stroke-width="5.5" opacity="0.72"/><path d="M93.26 61.00C93.35 62.21 93.32 63.45 93.15 64.66C92.99 65.88 92.69 67.10 92.28 68.27C91.87 69.45 91.33 70.61 90.70 71.72C90.07 72.83 89.32 73.91 88.49 74.92C87.65 75.93 86.72 76.90 85.70 77.78C84.68 78.66 83.56 79.49 82.37 80.20C81.19 80.91 79.90 81.54 78.58 82.04C77.27 82.54 75.86 82.93 74.47 83.20C73.07 83.47 71.62 83.61 70.21 83.66C68.80 83.71 67.38 83.63 66.00 83.49C64.62 83.35 63.27 83.10 61.94 82.83C60.62 82.55 59.33 82.20 58.06 81.82C56.79 81.44 55.54 81.01 54.32 80.53C53.10 80.05 51.88 79.52 50.72 78.92C49.55 78.32 48.40 77.65 47.33 76.91C46.26 76.16 45.23 75.33 44.31 74.43C43.39 73.52 42.54 72.53 41.83 71.49C41.11 70.45 40.49 69.34 40.00 68.20C39.51 67.06 39.13 65.86 38.87 64.66C38.60 63.46 38.46 62.22 38.42 61.00C38.39 59.78 38.46 58.53 38.66 57.31C38.85 56.09 39.16 54.87 39.60 53.69C40.03 52.52 40.59 51.35 41.27 50.26C41.94 49.18 42.75 48.12 43.65 47.17C44.54 46.21 45.57 45.31 46.65 44.51C47.72 43.71 48.90 43.00 50.10 42.36C51.30 41.72 52.56 41.16 53.84 40.68C55.12 40.19 56.44 39.77 57.77 39.42C59.10 39.07 60.46 38.78 61.83 38.58C63.20 38.38 64.60 38.23 66.00 38.20C67.40 38.17 68.82 38.21 70.21 38.38C71.59 38.55 72.99 38.82 74.31 39.20C75.64 39.59 76.94 40.09 78.16 40.67C79.38 41.25 80.54 41.94 81.62 42.69C82.70 43.43 83.71 44.26 84.65 45.12C85.59 45.98 86.45 46.89 87.26 47.84C88.07 48.79 88.82 49.78 89.50 50.80C90.17 51.83 90.80 52.89 91.32 53.99C91.84 55.09 92.29 56.24 92.62 57.41C92.94 58.58 93.17 59.79 93.26 61.00Z" stroke="#FFFFFF" stroke-width="5.5" opacity="1.0"/></g><circle cx="70.0" cy="56.0" r="9" fill="#FF4A1C"/></g></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V4.5A1.5 1.5 0 0 1 6.500 3H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.200-1.490 3.170-1.180 3.170-1.180.63 1.590.23 2.760.11 3.050.74.81 1.190 1.830 1.190 3.090 0 4.410-2.690 5.380-5.260 5.670.41.36.78 1.060.78 2.140v3.170c0 .31.21.67.8.56A11.500 11.500 0 0 0 12 .5Z"/></symbol>
 </svg>
-<div class="progress" id="progress"></div>
+<a class="skip" href="#commands">Skip the scroll story</a>
+<canvas id="field" aria-hidden="true"></canvas>
 
-<header class="nav" id="nav">
+<header class="nav" id="nav" data-ground="ink">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Isoline home"><svg aria-hidden="true"><use href="#mark"/></svg><span><i>i</i>soline</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#scan">Engines</a>
-      <a href="#dcf">Valuation</a>
-      <a href="#report">Reports</a>
-      <a href="#commands">Commands</a>
-      <a href="https://shubhwade.github.io/isoline/">Docs</a>
-      <button class="btn icon-btn" id="theme" aria-label="Switch colour theme"><svg><use href="#i-sun"/></svg></button>
-      <a class="btn" href="https://github.com/shubhwade/isoline"><svg><use href="#i-gh"/></svg>GitHub</a>
-    </nav>
+    <a class="brand" href="#top" aria-label="Isoline home"><img src="/favicon.svg" width="28" height="28" alt="">isoline</a>
+    <a class="opt" href="#scores">Scores</a>
+    <a class="opt" href="#valuation">Valuation</a>
+    <a class="opt" href="#report">Report</a>
+    <a class="opt" href="#commands">Commands</a>
+    <a class="mid" href="https://shubhwade.github.io/isoline/">Docs</a>
+    <a class="btn" href="https://github.com/shubhwade/isoline"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" aria-label="Introduction">
-    <canvas id="ridges" aria-hidden="true"></canvas>
-    <div class="wrap hero-copy">
-      <span class="label fade"><b>●</b>&nbsp; v0.10.0 · open source · MIT</span>
-      <h1 aria-label="Financial statements, measured precisely.">
-        <span class="ln" aria-hidden="true"><span class="w">Financial</span></span>
-        <span class="ln" aria-hidden="true"><span class="w">statements,</span></span>
-        <span class="ln" aria-hidden="true"><span class="w sig">measured precisely.</span></span>
-      </h1>
-      <div class="hero-row fade">
-        <p>Piotroski, Altman and Beneish scores, quality metrics, a DCF and a print-ready report for any listed company. One command. No API key. Every formula shown.</p>
+  <section class="beat hero" data-form="mountain" data-ground-is="ink">
+    <div class="stage">
+      <div class="wrap" id="hero-copy">
+        <h1><span>Financial</span> <span>statement analysis</span> <span class="one" id="one">in one line.</span></h1>
+        <p class="lede">Isoline is an open-source Python tool that scores any listed company from its own accounts: Piotroski F, Altman Z″, Beneish M, a DCF and a printable report. No API key.</p>
         <div class="cta">
-          <button class="install" data-copy="pip install isoline" aria-label="Copy $ pip install isoline"><span><span class="d">$ </span>pip install isoline</span><span class="c"><svg><use href="#i-copy"/></svg></span></button>
-          <a class="btn btn-lg" href="https://shubhwade.github.io/isoline/quickstart/">Quick start <svg><use href="#i-arrow"/></svg></a>
+          <button class="btn install" type="button" data-copy="pip install isoline"><span>pip install isoline</span><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <a class="btn big" href="https://shubhwade.github.io/isoline/quickstart/">Read the quick start</a>
         </div>
+        <p class="meta">Version v0.10.0, MIT licence, Python 3.10 or newer</p>
       </div>
-    </div>
-    <div class="tape" aria-label="Sample output for Acme Industrial, a synthetic company">
-      <div class="tape-track" id="tape">
-        <span>ACME<em>synthetic sample</em></span><span>Piotroski F<b>9 / 9</b></span><span>Altman Z″<b>3.94</b><em>safe</em></span><span>Debt / equity<b>1.07</b></span><span>Current ratio<b>1.89</b></span><span>Interest cover<b>13.89×</b></span><span>Revenue CAGR 3y<b>12.5%</b></span><span>PAT CAGR 3y<b>29.4%</b></span><span>ROE (DuPont)<b>20.9%</b></span><span>FCF margin<b>10.1%</b></span><span>Accruals<b>−3.3%</b></span><span>P/E<b>18.40</b></span><span>EV / EBITDA<b>10.20</b></span><span>DCF base<b>$19.02</b><em>per share</em></span><span>Beneish M<b>n/a</b><em>withheld</em></span>
-      </div>
+      <div class="define" id="define"><div class="wrap"><p>On a map, an isoline joins points of equal height. Here, the lines are a company’s numbers.</p></div></div>
     </div>
   </section>
 
-  <!-- SCAN STORY -->
-  <section class="scene" id="scan" style="height:520svh">
+  <section class="beat" id="statements" data-form="ledger" data-ground-is="ink">
+    <div class="stage"><div class="wrap duo">
+      <div class="say">
+        <h2>Four years of accounts, scanned.</h2>
+        <p><code>isoline scan</code> reads the income statement, balance sheet and cash flow from Yahoo Finance, with SEC EDGAR as the fallback for US companies.</p>
+        <p>The numbers on this page are real output for Acme Industrial, a synthetic company, in USD millions.</p>
+      </div>
+      <div class="slot"><table class="ledger">
+        <caption class="vh">Acme Industrial, synthetic sample, USD millions</caption>
+        <thead><tr><th scope="col">Fiscal year</th><th scope="col">2024</th><th scope="col">2023</th><th scope="col">2022</th><th scope="col">2021</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Revenue</th><td>1,480</td><td>1,320</td><td>1,190</td><td>1,040</td></tr>
+          <tr><th scope="row">Gross profit</th><td>600</td><td>520</td><td>455</td><td>390</td></tr>
+          <tr><th scope="row">Operating income</th><td>250</td><td>205</td><td>165</td><td>130</td></tr>
+          <tr><th scope="row">Net income</th><td>180</td><td>143</td><td>111</td><td>83</td></tr>
+          <tr><th scope="row">Total assets</th><td>1,900</td><td>1,760</td><td>1,650</td><td>1,540</td></tr>
+          <tr><th scope="row">Long-term debt</th><td>400</td><td>430</td><td>460</td><td>490</td></tr>
+          <tr><th scope="row">Equity</th><td>920</td><td>800</td><td>700</td><td>600</td></tr>
+          <tr><th scope="row">Operating cash flow</th><td>240</td><td>190</td><td>150</td><td>118</td></tr>
+          <tr><th scope="row">Free cash flow</th><td>150</td><td>110</td><td>75</td><td>48</td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </section>
+
+  <section class="beat" id="scores" data-form="rings" data-ground-is="ink">
+    <div class="stage"><div class="wrap duo flip">
+      <div class="slot rings"><b class="num"><span id="fnum">9</span><span class="vh"> out of 9 on the Piotroski F-score</span></b></div>
+      <div class="say">
+        <h2>Nine tests, nine contours.</h2>
+        <p>The Piotroski F-score compares this year’s profit, debt and efficiency with last year’s. Each pass adds a ring.</p>
+        <ol class="tests" id="tests">
+          <li><span>Return on assets is positive</span><span>10.2%</span></li>
+          <li><span>Operating cash flow is positive</span><span>$240M</span></li>
+          <li><span>Return on assets is rising</span><span>8.7 to 10.2%</span></li>
+          <li><span>Cash flow exceeds profit</span><span>$240M over $180M</span></li>
+          <li><span>Debt load is falling</span><span>25.2 to 21.9%</span></li>
+          <li><span>Current ratio is rising</span><span>1.81 to 1.89</span></li>
+          <li><span>No new shares</span><span>100M, unchanged</span></li>
+          <li><span>Gross margin is rising</span><span>39.4 to 40.5%</span></li>
+          <li><span>Asset turnover is rising</span><span>0.80 to 0.84</span></li>
+        </ol>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="beat" id="altman" data-form="ruler" data-ground-is="ink">
+    <div class="stage"><div class="wrap">
+      <div class="topline">
+        <h2>How far is it from distress?</h2>
+        <p>Altman’s Z″ weighs four balance-sheet ratios and adds them up. Under 1.1 is distress, over 2.6 is safe, and the range between is grey.</p>
+      </div>
+      <div class="slot ruler"><output id="zout" class="num"><span id="znum">3.94</span></output></div>
+      <div class="ruler-scale"><span style="left:0">0, distress</span><span style="left:22%">1.1, grey</span><span style="left:52%">2.6, safe</span><span style="right:0">5</span></div>
+      <ul class="sum num" id="sum">
+        <li><b>+1.174</b>Working capital to assets, 0.179 × 6.56</li>
+        <li><b>+0.892</b>Retained earnings to assets, 0.274 × 3.26</li>
+        <li><b>+0.884</b>Operating income to assets, 0.132 × 6.72</li>
+        <li><b>+0.986</b>Book equity to liabilities, 0.939 × 1.05</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="beat" id="missing" data-form="flow" data-ground-is="ink">
     <div class="stage">
-      <div class="wrap scene-grid">
-        <div>
-          <div class="step-count"><span class="label" id="scan-n">01 / 04</span><span class="bar"><i id="scan-bar"></i></span><span class="label">isoline scan ACME</span></div>
-          <div class="step-txt" id="scan-txt">
-            <div class="on"><h2>Four years of statements, in seconds.</h2><p>Income statement, balance sheet and cash flow come from Yahoo Finance, with SEC EDGAR as the fallback for US tickers.</p></div>
-            <div><h2>Nine signals. <span class="sig">Nine passes.</span></h2><p>The Piotroski F-score tests profitability, leverage and liquidity, and operating efficiency, one binary signal at a time.</p></div>
-            <div><h2>Distress risk, on Altman's scale.</h2><p>The Z″ model for non-manufacturers: <code>6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4</code>. Above 2.6 is the safe zone.</p></div>
-            <div><h2>When data is missing, it says so.</h2><p>No zeros standing in for gaps. A metric that can't be computed is withheld, with the reason printed next to it.</p></div>
-          </div>
-        </div>
-        <div class="panel-stack" id="scan-panels">
-          <div class="panel on">
-            <div class="panel-head"><span class="label">Acme Industrial · USD millions</span><span class="label"><b>synthetic sample</b></span></div>
-            <table class="ledger">
-              <thead><tr><th>Measure</th><th>FY2024</th><th>FY2023</th><th>FY2022</th><th>FY2021</th></tr></thead>
-              <tbody>
-                <tr><td>Revenue</td><td class="hl">1,480</td><td>1,320</td><td>1,190</td><td>1,040</td></tr>
-                <tr><td>Gross profit</td><td class="hl">600</td><td>520</td><td>455</td><td>390</td></tr>
-                <tr><td>EBIT</td><td class="hl">250</td><td>205</td><td>165</td><td>130</td></tr>
-                <tr><td>Net income</td><td class="hl">180</td><td>143</td><td>111</td><td>83</td></tr>
-                <tr><td>Total assets</td><td class="hl">1,900</td><td>1,760</td><td>1,650</td><td>1,540</td></tr>
-                <tr><td>Equity</td><td class="hl">920</td><td>800</td><td>700</td><td>600</td></tr>
-                <tr><td>Long-term debt</td><td class="hl">400</td><td>430</td><td>460</td><td>490</td></tr>
-                <tr><td>Operating cash flow</td><td class="hl">240</td><td>190</td><td>150</td><td>118</td></tr>
-                <tr><td>Capital expenditure</td><td class="hl">−90</td><td>−80</td><td>−75</td><td>−70</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><span class="label">Piotroski F-score</span><span class="label">Piotroski (2000)</span></div>
-            <div class="fscore">
-              <div class="fbig"><span id="fnum">9</span><small>/9</small></div>
-              <ul class="signals" id="signals">
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Return on assets positive<span class="grp">profit</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Operating cash flow positive<span class="grp">profit</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Return on assets improving<span class="grp">profit</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Cash flow exceeds net income<span class="grp">profit</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Leverage falling<span class="grp">balance</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Current ratio rising<span class="grp">balance</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>No new shares issued<span class="grp">balance</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Gross margin rising<span class="grp">efficiency</span></li>
-                <li><span class="box"><svg><use href="#i-check"/></svg></span>Asset turnover rising<span class="grp">efficiency</span></li>
-              </ul>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><span class="label">Altman Z″-score</span><span class="label">Altman (1983/1995)</span></div>
-            <div class="gauge-wrap">
-              <svg class="gauge" viewBox="0 0 520 310" aria-label="Altman Z″ gauge reading 3.94, in the safe zone">
-                <path class="zone" id="z-dis" d="M60.0 270.0A200 200 0 0 1 105.9 142.5" stroke="#333333"></path>
-                <path class="zone" id="z-grey" d="M105.9 142.5A200 200 0 0 1 272.6 70.4" stroke="#999995"></path>
-                <path class="zone" id="z-safe" d="M272.6 70.4A200 200 0 0 1 460.0 270.0" stroke="#F4F4F2"></path>
-                <g id="ticks"><text x="26.0" y="274.0" text-anchor="middle">0</text><text x="79.7" y="124.8" text-anchor="middle">1.1</text><text x="274.7" y="40.5" text-anchor="middle">2.6</text><text x="494.0" y="274.0" text-anchor="middle">5</text><text x="60" y="300" text-anchor="middle">DISTRESS</text><text x="198.0" y="130.8" text-anchor="middle">GREY</text><text x="460" y="300" text-anchor="middle">SAFE</text></g>
-                <g id="needle" transform="rotate(51.70 260 270)"><line x1="260" y1="270" x2="260" y2="86" style="stroke:var(--signal)" stroke-width="4" stroke-linecap="round"/><circle cx="260" cy="270" r="12" style="fill:var(--signal)"/></g>
-              </svg>
-              <div class="zread"><b id="znum">3.94</b><span>safe zone · above 2.6</span></div>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><span class="label">Withheld, with reasons</span><span class="label"><b>honest data</b></span></div>
-            <div class="withheld" id="withheld">
-              <div class="na-row"><span class="metric">Beneish M-score</span><span class="na-val"><span class="zero">0.00</span><span class="na">n/a</span></span></div>
-              <div class="na-row"><span class="metric">ROIC</span><span class="na-val"><span class="zero">0.0%</span><span class="na">n/a</span></span></div>
-              <div class="note">Note: Beneish M-score not reported: required inputs are missing.<br>Note: ROIC not reported: EBIT or invested capital unavailable or not positive.</div>
-            </div>
-          </div>
-        </div>
+      <div class="wrap topline">
+        <h2>When data is missing, the line stops.</h2>
+        <p>Isoline never fills a gap with a zero or an average. The metric reads n/a, and the reason is printed beside it.</p>
+      </div>
+      <div class="slot flow" id="flow">
+        <span class="tag num" data-i="4" style="--l:16%">Piotroski F <b>9</b></span>
+        <span class="tag num" data-i="8" style="--l:72%">Altman Z″ <b>3.94</b></span>
+        <span class="tag num" data-i="14" style="--l:86%">Current ratio <b>1.89</b></span>
+        <span class="tag num" data-i="17" style="--l:14%">Interest cover <b>13.89</b></span>
+        <span class="tag num" data-i="35" style="--l:84%">Return on equity <b>20.9%</b></span>
+        <span class="tag num" data-i="38" style="--l:18%">Debt to equity <b>1.07</b></span>
+        <span class="tag num" data-i="45" style="--l:64%">Free cash flow margin <b>10.1%</b></span>
+        <div class="hole"><span>Beneish M-score</span><b>n/a</b><span>Not reported: required inputs are missing.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- DCF STORY -->
-  <section class="scene" id="dcf" style="height:420svh">
-    <div class="stage">
-      <div class="wrap scene-grid">
-        <div>
-          <div class="step-count"><span class="label" id="dcf-n">01 / 03</span><span class="bar"><i id="dcf-bar"></i></span><span class="label">isoline value ACME</span></div>
-          <div class="step-txt" id="dcf-txt">
-            <div class="on"><h2>Project the cash.</h2><p>Free cash flow starts from the three-year average ($111.7M) and grows at the 12.5% revenue CAGR, fading to 2.5% by year five.</p></div>
-            <div><h2>Discount it back.</h2><p>Each year is discounted at 10% (a stated default, never hidden) and the terminal value is added. Here the terminal value is 71.3% of the total.</p></div>
-            <div><h2>Then stress-test it.</h2><p>Compare bear, base and bull cases. Try the reverse command below to see how much growth a share price implies.</p></div>
-          </div>
-        </div>
-        <div class="panel-stack" id="dcf-panels">
-          <div class="panel on">
-            <div class="panel-head"><span class="label">Free cash flow · USD millions</span><span class="label" id="dcf-mode">present value + terminal</span></div>
-            <div class="dcf-chart" title="Terminal value bar is not drawn to scale"><svg id="dcf-svg" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five years of projected free cash flow, discounted at 10%, plus a terminal value of 1,356.1 million"><line x1="0" y1="316" x2="560" y2="316" style="stroke:var(--line-2)"></line><rect x="6" y="173.3" width="50" height="142.8" rx="4" style="fill:var(--ink)" opacity="1.00"></rect><text class="val" x="31" y="164.3" text-anchor="middle">114.2</text><text x="31" y="338" text-anchor="middle">Y1</text><rect x="72" y="173.3" width="50" height="142.8" rx="4" style="fill:var(--ink)" opacity="0.90"></rect><text class="val" x="97" y="164.3" text-anchor="middle">114.2</text><text x="97" y="338" text-anchor="middle">Y2</text><rect x="138" y="176.5" width="50" height="139.5" rx="4" style="fill:var(--ink)" opacity="0.80"></rect><text class="val" x="163" y="167.5" text-anchor="middle">111.6</text><text x="163" y="338" text-anchor="middle">Y3</text><rect x="204" y="182.9" width="50" height="133.1" rx="4" style="fill:var(--ink)" opacity="0.70"></rect><text class="val" x="229" y="173.9" text-anchor="middle">106.5</text><text x="229" y="338" text-anchor="middle">Y4</text><rect x="270" y="192.0" width="50" height="124.0" rx="4" style="fill:var(--ink)" opacity="0.60"></rect><text class="val" x="295" y="183.0" text-anchor="middle">99.2</text><text x="295" y="338" text-anchor="middle">Y5</text><rect x="358" y="18.0" width="202" height="298.0" rx="6" style="fill:var(--signal)" opacity="1.00"></rect><text x="459" y="46.0" text-anchor="middle" style="fill:#fff">TERMINAL VALUE</text><text x="459" y="72.0" text-anchor="middle" style="fill:#fff;font-size:18px">1356.1</text><text x="459" y="94.0" text-anchor="middle" style="fill:#fff;opacity:.85">71.3% of value</text><text x="459" y="338" text-anchor="middle">TV · not to scale</text></svg></div>
-            <div class="dcf-sum">
-              <div><div class="lbl">Equity value</div><div class="big" id="dcf-eq">$1.90B</div></div>
-              <div><div class="lbl">Per share</div><div class="big sig" id="dcf-ps">$19.02</div></div>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><span class="label">Value per share · USD</span><span class="label">rows: terminal growth · columns: discount rate</span></div>
-            <div class="grid-sens" id="sens"></div>
-            <div class="scen">
-              <span>Bear · 11% / 6.2% growth<b>$14.64</b></span>
-              <span class="base">Base · 10% / 12.5% growth<b>$19.02</b></span>
-              <span>Bull · 9% / 15.6% growth<b>$23.49</b></span>
-            </div>
-          </div>
+  <section class="beat" id="valuation" data-form="fan" data-ground-is="ink">
+    <div class="stage"><div class="wrap duo">
+      <div class="say">
+        <h2>What growth does the price assume?</h2>
+        <p><code>isoline value</code> projects free cash flow and discounts it back. <code>isoline reverse</code> starts at the share price and solves for the growth it needs.</p>
+        <div class="price">
+          <label for="price">Acme share price <output id="pout" for="price">$20</output></label>
+          <input type="range" id="price" min="14" max="25" step="1" value="20">
+          <div class="ans"><output id="gout" class="num" for="price">14.86%</output><span>cash flow growth needed next year</span></div>
+          <p class="band num" id="band">Discounted at 10%. It would be 8.15% at 9%, or 21.07% at 11%.</p>
         </div>
       </div>
-    </div>
+      <div><div class="slot fan num" id="fan">
+        <span class="end" data-v="171.4">Bull <b>$23.49</b> at 9%</span>
+        <span class="end" data-v="159.8">Base <b>$19.02</b> at 10%</span>
+        <span class="end" data-v="138.2">Bear <b>$14.64</b> at 11%</span>
+      </div><div class="years"><span>Now</span><span>Free cash flow</span><span>Year 5</span></div></div>
+    </div></div>
   </section>
 
-  <!-- REPORT -->
-  <section class="scene" id="report" style="height:300svh">
-    <div class="stage">
-      <div class="wrap report-grid">
-        <div>
-          <span class="label"><b>●</b>&nbsp; Reports</span>
-          <h2 style="margin-top:22px">A report you can hand to someone.</h2>
-          <p class="muted" style="font-size:1.08rem;max-width:28rem;margin:22px 0 0">Every scan writes a print-ready report laid out like a company's published statements, readable by a first-time investor, plus an Excel workbook.</p>
-          <ul class="feats" id="feats">
-            <li><span>01</span><span><b>Statements like an annual report.</b> Income statement, balance sheet and cash flow, four years.</span></li>
-            <li><span>02</span><span><b>Every number explained.</b> A plain-English line beside each measure, plus a glossary.</span></li>
-            <li><span>03</span><span><b>Strengths and concerns.</b> Built only from the figures that could be computed.</span></li>
-            <li><span>04</span><span><b>Prints to A4.</b> Self-contained and offline. Excel, JSON and CSV too.</span></li>
-          </ul>
-        </div>
-        <div class="paper" id="paper">
-          <div class="paper-bar"><span>ACME_dashboard.html</span><span>A4 &middot; print-ready</span></div>
-          <div class="paper-view"><img id="paper-img" src="sample-report.png" alt="The HTML report Isoline writes for a synthetic sample company: key figures, strengths and concerns, and the income statement and balance sheet laid out like an annual report" width="940" height="2300"></div>
-        </div>
+  <section class="beat" id="report" data-form="sheets" data-ground-is="paper">
+    <div class="stage"><div class="wrap duo">
+      <div class="say">
+        <h2>Then it writes the report.</h2>
+        <p>Every scan can save a report set like a company’s published accounts, and an Excel workbook beside it.</p>
+        <ul class="points">
+          <li><b>Readable by a first-time investor.</b> Each figure has a plain-English line next to it, and there is a glossary.</li>
+          <li><b>Strengths and concerns.</b> Built only from figures that could be calculated.</li>
+          <li><b>Prints to A4.</b> One self-contained file with no scripts, so it opens offline.</li>
+        </ul>
+        <p><a href="/sample-report.html">Open the full sample report</a></p>
       </div>
-    </div>
+      <div class="slot sheet" id="sheet"><div><img id="sheet-img" src="sample-report.png" alt="Isoline’s report for a synthetic company: key figures, strengths and concerns, then the income statement and balance sheet set like an annual report" width="940" height="2300" loading="lazy" decoding="async"></div></div>
+    </div></div>
   </section>
 
-  <!-- COMMANDS -->
-  <section class="block" aria-labelledby="research-heading">
+  <section class="solid" id="commands" data-ground="paper">
     <div class="wrap">
-      <span class="label">New in 0.10.0</span>
-      <h2 id="research-heading" style="margin-top:22px">What changed?</h2>
-      <div class="research">
-        <article><h3>Follow a score.</h3><p>See annual scores alongside interest coverage. A gap means the filings could not support a calculation.</p><a href="https://shubhwade.github.io/isoline/methodology/">Explore the score formulas</a></article>
-        <article><h3>Pick the peers.</h3><p>Compare a business with competitors you choose. Each metric gets its own sample size, median and percentile.</p><a href="https://shubhwade.github.io/isoline/cli/#peers">Read the peer guide</a></article>
-        <article><h3>Check the cash.</h3><p>Look for sales outpaced by receivables, inventory building up or profits that fail to cover investment.</p><a href="https://shubhwade.github.io/isoline/changelog/">Read the changelog</a></article>
+      <div class="open">
+        <h2>Start with scan. There are thirteen more.</h2>
+        <p>Use Yahoo Finance symbols: <code>AAPL</code> in the US, <code>INFY.NS</code> on the NSE, <code>RELIANCE.BO</code> on the BSE, <code>VOD.L</code> in London. Every command takes <code>--help</code>.</p>
       </div>
-      <div class="research">
-        <article><h3>Inside a scan</h3><p>Acme Industrial · synthetic company</p><a href="/sample-report.png">Report preview</a> · <a href="/sample-report.html">Full report</a></article>
-        <article><h3>Choose a workflow</h3>
-        <table class="ledger comparison" aria-label="Tool comparison"><thead><tr><th>Tool</th><th>Primary use</th></tr></thead><tbody>
-        <tr><td>Isoline</td><td>Local score reports</td></tr><tr><td>OpenBB</td><td>Multi-provider research</td></tr><tr><td>finvizfinance</td><td>Finviz screens</td></tr><tr><td>yfinance</td><td>Yahoo market data</td></tr></tbody></table></article>
-      </div>
-      <p class="muted">Illustrative financial analysis. Not investment advice.</p>
-    </div>
-  </section>
-  <section class="block" id="commands">
-    <div class="wrap">
-      <div class="head rv">
-        <div><span class="label"><b>●</b>&nbsp; Commands</span><h2>Small surface. Deep output.</h2></div>
-        <p>Yahoo Finance symbols: <code>AAPL</code> for US listings, <code>INFY.NS</code> for NSE, <code>.BO</code> for BSE. Every command takes <code>--help</code>.</p>
-      </div>
-      <div class="term rv">
-        <div class="term-tabs" role="tablist" aria-label="Commands" id="tabs"></div>
-        <div class="term-body">
-          <pre class="term-out" id="term-out"><span class="p">~ $</span> <span class="c">isoline scan AAPL</span></pre>
-          <div class="term-side"><h3 id="term-h">Scan a company</h3><p id="term-p">Runs every engine, prints tables and a rule-based summary, writes the Excel and HTML reports and opens the report.</p><label id="reverse-demo" class="label" hidden>Acme share price
-            <select id="reverse-price" class="chip" style="background:var(--bg-2);font-size:14px;cursor:pointer">
-              <option>15</option><option selected>20</option><option>25</option>
-            </select> USD
-          </label><div class="chips" id="term-chips"></div></div>
+      <div class="cmds">
+        <ul id="cmds">
+          <li><button type="button" data-k="scan"><code>isoline scan AAPL</code><span>Every score and ratio, a summary, and the HTML and Excel reports.</span></button></li>
+          <li><button type="button" data-k="statements"><code>isoline statements AAPL</code><span>Income statement, balance sheet and cash flow: annual, quarterly or trailing twelve months.</span></button></li>
+          <li><button type="button" data-k="value"><code>isoline value AAPL</code><span>A discounted cash flow with bear, base and bull cases and every assumption shown.</span></button></li>
+          <li><button type="button" data-k="reverse"><code>isoline reverse AAPL</code><span>The cash flow growth that today’s share price implies.</span></button></li>
+          <li><button type="button" data-k="peers"><code>isoline peers AAPL MSFT DELL HPQ</code><span>Medians, quartiles and percentiles against companies you choose.</span></button></li>
+          <li><button type="button" data-k="compare"><code>isoline compare AAPL MSFT</code><span>Two companies side by side, with a combined report.</span></button></li>
+          <li><button type="button" data-k="screen"><code>isoline screen IT --min-piotroski 7</code><span>Filter an example sector or your own ticker file. Skipped tickers come with a reason.</span></button></li>
+          <li><button type="button" data-k="watch"><code>isoline watch add AAPL MSFT</code><span>A saved list you can re-run with any filter. It stays on your computer.</span></button></li>
+          <li><button type="button" data-k="check"><code>isoline check INFY.NS</code><span>Just the Piotroski and Altman scores, for a quick first look.</span></button></li>
+          <li><button type="button" data-k="tui"><code>isoline tui</code><span>A full-screen terminal app with six modes and a command palette.</span></button></li>
+          <li><button type="button" data-k="powerbi"><code>isoline powerbi INFY.NS TCS.NS</code><span>A tidy CSV and a portfolio report, ready for Power BI.</span></button></li>
+          <li><button type="button" data-k="serve"><code>isoline serve</code><span>The MCP server for Claude Desktop, Cursor and Windsurf.</span></button></li>
+          <li><button type="button" data-k="cache"><code>isoline cache info</code><span>Inspect or clear the local snapshots.</span></button></li>
+          <li><button type="button" data-k="info"><code>isoline info</code><span>Version, Python version and data sources.</span></button></li>
+        </ul>
+        <div class="term">
+          <pre id="term" tabindex="0" aria-label="Command output">$ <b>isoline scan ACME</b></pre>
+          <div class="foot"><span id="term-note">Real output for a synthetic company, shortened</span><button class="btn" type="button" id="term-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MCP -->
-  <section class="block" id="mcp" style="padding-top:40px">
-    <div class="wrap mcp">
-      <div class="rv">
-        <span class="label"><b>●</b>&nbsp; For AI tools</span>
-        <h2 style="margin-top:20px">Give your assistant real numbers.</h2>
-        <p class="muted" style="font-size:1.08rem;margin:22px 0 0;max-width:30rem">Run Isoline as an MCP server and Claude Desktop, Cursor or Windsurf call the same engines, so answers rest on computed figures, not recall.</p>
-<pre class="code"><span class="cm"># pip install "isoline[mcp]"</span>
+  <section class="solid" id="metrics" data-ground="paper">
+    <div class="wrap">
+      <div class="open">
+        <h2>Every score shows its formula.</h2>
+        <p>Definitions, sources and limits are written up in the <a href="https://shubhwade.github.io/isoline/methodology/">methodology</a>. Banks and insurers get n/a for Altman and Beneish, because those models do not apply to them.</p>
+      </div>
+      <table class="metrics">
+        <thead><tr><th scope="col">Metric</th><th scope="col">What it tells you</th><th scope="col">How it is calculated</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://shubhwade.github.io/isoline/guides/piotroski-f-score-python/">Piotroski F-score</a></th><td>Whether profit, debt and efficiency improved on last year. Runs from 0 to 9.</td><td>Nine pass-or-fail tests, one point each. Piotroski (2000).</td></tr>
+          <tr><th scope="row"><a href="https://shubhwade.github.io/isoline/guides/altman-z-score-python/">Altman Z″-score</a></th><td>How close a company looks to financial distress.</td><td><code>6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4</code> Altman (1983/1995).</td></tr>
+          <tr><th scope="row"><a href="https://shubhwade.github.io/isoline/guides/beneish-m-score-python/">Beneish M-score</a></th><td>Whether the accounts resemble those of companies that manipulated earnings.</td><td>Eight year-on-year indices, flagged above −2.22. Beneish (1999).</td></tr>
+          <tr><th scope="row"><a href="https://shubhwade.github.io/isoline/valuation/">DCF and reverse DCF</a></th><td>What the cash flows are worth, and what growth the price already assumes.</td><td>Free cash flow, fading growth, Gordon terminal value.</td></tr>
+          <tr><th scope="row">Quality ratios</th><td>Whether profit is backed by cash and earned without extra leverage.</td><td>DuPont ROE, ROIC, free cash flow margin, accruals, cash conversion cycle, dilution.</td></tr>
+          <tr><th scope="row">Valuation multiples</th><td>What the market pays for earnings, book value and operating profit.</td><td>P/E, P/B, EV/EBITDA.</td></tr>
+          <tr><th scope="row">More screens</th><td>Other published measures, tracked year by year.</td><td>Springate, Zmijewski, Montier, Graham number, Greenblatt components, Rule of 40.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="solid" id="code" data-ground="ink">
+    <div class="wrap">
+      <div class="open">
+        <h2>Call it from Python, or from your AI assistant.</h2>
+        <p>The command line, the SDK and the MCP server run the same engine, so all three give the same answer.</p>
+      </div>
+      <div class="pair">
+        <div>
+          <h3>Python SDK</h3>
+          <p>Typed results, pandas dataframes, and <code>None</code> where a figure could not be calculated.</p>
+<pre class="code"><b>from</b> isoline <b>import</b> scan
+
+result = scan(<i>"AAPL"</i>)
+print(result.health.piotroski_f)
+print(result.health.altman_z)
+print(result.beneish_m)
+print(result.notes)</pre>
+          <div class="cta"><a class="btn" href="https://shubhwade.github.io/isoline/sdk/">Python SDK reference</a></div>
+        </div>
+        <div>
+          <h3>MCP server</h3>
+          <p>Claude Desktop, Cursor and Windsurf can scan, compare, screen and value companies with calculated figures instead of recalled ones.</p>
+<pre class="code">pip install <i>"isoline[mcp]"</i>
+
 {
-  <span class="s">"mcpServers"</span>: {
-    <span class="s">"isoline"</span>: { <span class="s">"command"</span>: <span class="a">"isoline"</span>, <span class="s">"args"</span>: [<span class="a">"serve"</span>] }
+  <b>"mcpServers"</b>: {
+    <b>"isoline"</b>: { <b>"command"</b>: <i>"isoline"</i>, <b>"args"</b>: [<i>"serve"</i>] }
   }
-}<button class="copy-mini" data-copy-json aria-label="Copy configuration"><svg><use href="#i-copy"/></svg></button></pre>
-      </div>
-      <div class="chat" id="chat" aria-label="Example conversation">
-        <div class="msg you">Compare TCS and Infosys on balance-sheet strength.</div>
-        <div class="msg ai"><div class="tool">compare · TCS.NS, INFY.NS</div>Here are Piotroski signals, Altman Z″, debt/equity and interest coverage side by side. One metric couldn't be computed from the filings, so it's marked n/a rather than guessed.</div>
-        <div class="msg you">Which IT names pass Piotroski 7 or better with low debt?</div>
-        <div class="msg ai"><div class="tool">screen · sector=IT, min_piotroski=7, max_de=1.0</div>Here are the tickers that pass. Any that couldn't be scored are listed with the reason.</div>
+}</pre>
+          <div class="cta"><button class="btn" type="button" data-copy='{ "mcpServers": { "isoline": { "command": "isoline", "args": ["serve"] } } }'><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy configuration</button>
+          <a class="btn" href="https://shubhwade.github.io/isoline/mcp/">MCP setup guide</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="final">
-    <canvas id="ridges2" aria-hidden="true"></canvas>
-    <div class="wrap rv">
-      <span class="label"><b>●</b>&nbsp; Get started</span>
-      <h2>One command away.</h2>
-      <p>Free and open source. No account, no API key. If it saves you time, a star helps others find it.</p>
-      <div class="cta">
-        <button class="install magnet" data-copy="pip install isoline" aria-label="Copy $ pip install isoline"><span><span class="d">$ </span>pip install isoline</span><span class="c"><svg><use href="#i-copy"/></svg></span></button>
-        <a class="btn btn-lg btn-ink magnet" href="https://github.com/shubhwade/isoline"><svg><use href="#i-gh"/></svg>Star on GitHub</a>
+  <section class="solid" id="faq" data-ground="paper">
+    <div class="wrap">
+      <div class="open"><h2>Before you install</h2><p>Longer answers are in the <a href="https://shubhwade.github.io/isoline/">documentation</a>. For anything else, <a href="https://github.com/shubhwade/isoline/issues">open an issue</a>.</p></div>
+      <div class="faq">
+        <details open><summary><h3>Is Isoline free, and does it need an API key?</h3></summary><p>It is free, open source under the MIT licence, and needs no account or API key. It runs on your computer and sends no telemetry.</p></details>
+        <details><summary><h3>Where does the data come from?</h3></summary><p>Yahoo Finance through yfinance, an unofficial interface, with SEC EDGAR as the fallback for US companies. Coverage varies by company and exchange, and figures can be late, restated or missing.</p></details>
+        <details><summary><h3>How do I calculate a Piotroski F-score in Python?</h3></summary><p>Install Isoline, then run <code>from isoline import scan</code> and read <code>scan("AAPL").health.piotroski_f</code>. The <a href="https://shubhwade.github.io/isoline/guides/piotroski-f-score-python/">Piotroski guide</a> walks through all nine tests.</p></details>
+        <details><summary><h3>Does it cover companies outside the United States?</h3></summary><p>Yes, wherever Yahoo Finance has statements. Add the exchange suffix, such as <code>INFY.NS</code> for the NSE, <code>VOD.L</code> for London or <code>SAP.DE</code> for Xetra.</p></details>
+        <details><summary><h3>How is it different from yfinance, OpenBB or finvizfinance?</h3></summary><p>yfinance downloads Yahoo market data, finvizfinance reads Finviz screens, and OpenBB is a research platform with many data providers. Isoline does one job: it turns a company’s statements into scores, a valuation and a report on your own machine.</p></details>
+        <details><summary><h3>I used Telmus. Is this the same project?</h3></summary><p>Yes. Isoline is the new name. Run <code>pip install -U telmus</code> and the old command keeps working. See the <a href="https://shubhwade.github.io/isoline/migration/">migration guide</a>.</p></details>
+        <details><summary><h3>Is this investment advice?</h3></summary><p>No. The scores are screening statistics from public data. They tell you where to look more closely, not what to buy or sell.</p></details>
       </div>
     </div>
+  </section>
+
+  <section class="beat finale" id="install" data-form="finale" data-ground-is="signal">
+    <div class="stage"><div class="wrap">
+      <h2>Scan your first company.</h2>
+      <p>It takes one install and one command.</p>
+      <div class="cta">
+        <button class="btn install" type="button" data-copy="pip install isoline"><span>pip install isoline</span><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <a class="btn big" href="https://github.com/shubhwade/isoline"><svg aria-hidden="true"><use href="#i-gh"/></svg>Star it on GitHub</a>
+      </div>
+    </div></div>
   </section>
 </main>
 
-<footer>
+<footer data-ground="ink">
   <div class="wrap">
-    <div class="foot">
-      <div><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span><i>i</i>soline</span></a><p style="margin:14px 0 0;max-width:26ch">Financial statements, measured precisely. Built by Shubh Wade.</p></div>
-      <div><h3>Product</h3><ul><li><a href="https://shubhwade.github.io/isoline/quickstart/">Quick start</a></li><li><a href="https://shubhwade.github.io/isoline/cli/">CLI reference</a></li><li><a href="https://shubhwade.github.io/isoline/sdk/">Python SDK</a></li><li><a href="https://shubhwade.github.io/isoline/mcp/">MCP server</a></li></ul></div>
-      <div><h3>Method</h3><ul><li><a href="https://shubhwade.github.io/isoline/methodology/">Formulas and sources</a></li><li><a href="https://shubhwade.github.io/isoline/valuation/">Valuation</a></li><li><a href="https://shubhwade.github.io/isoline/changelog/">Changelog</a></li></ul></div>
-      <div><h3>Project</h3><ul><li><a href="https://github.com/shubhwade/isoline">GitHub</a></li><li><a href="https://pypi.org/project/isoline/">PyPI</a></li><li><a href="https://github.com/shubhwade/isoline/blob/main/SECURITY.md">Security</a></li></ul></div>
+    <div class="foot-grid">
+      <div><a class="brand" href="#top"><img src="/favicon.svg" width="28" height="28" alt="" loading="lazy">isoline</a><p>Financial statements, measured precisely. Built by Shubh Wade.</p></div>
+      <div><h3>Use it</h3><ul><li><a href="https://shubhwade.github.io/isoline/quickstart/">Quick start</a></li><li><a href="https://shubhwade.github.io/isoline/cli/">CLI reference</a></li><li><a href="https://shubhwade.github.io/isoline/sdk/">Python SDK</a></li><li><a href="https://shubhwade.github.io/isoline/mcp/">MCP server</a></li></ul></div>
+      <div><h3>Learn it</h3><ul><li><a href="https://shubhwade.github.io/isoline/guides/piotroski-f-score-python/">Piotroski F-score</a></li><li><a href="https://shubhwade.github.io/isoline/guides/altman-z-score-python/">Altman Z-score</a></li><li><a href="https://shubhwade.github.io/isoline/guides/beneish-m-score-python/">Beneish M-score</a></li><li><a href="https://shubhwade.github.io/isoline/methodology/">Methodology</a></li></ul></div>
+      <div><h3>Project</h3><ul><li><a href="https://github.com/shubhwade/isoline">GitHub</a></li><li><a href="https://pypi.org/project/isoline/">PyPI</a></li><li><a href="https://shubhwade.github.io/isoline/changelog/">Changelog</a></li><li><a href="https://github.com/shubhwade/isoline/blob/main/SECURITY.md">Security</a></li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 Isoline · MIT License · Formerly Telmus</span><span>Not investment advice. Figures on this page come from a synthetic sample company.</span></div>
+    <p class="legal">© 2026 Isoline, MIT licence, formerly Telmus. Not investment advice. Figures on this page come from a synthetic sample company.</p>
   </div>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (() => {
-  const root = document.documentElement;
+  'use strict';
+  const root = document.documentElement, body = document.body;
   const still = root.classList.contains('static');
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const TAU = Math.PI * 2;
 
-  /* ---------- copy ---------- */
-  const toast = $('#toast'); let toastTimer;
-  function copy(text, btn) {
-    const done = () => {
-      toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
-      const u = btn.querySelector('use'); if (u) { u.setAttribute('href', '#i-check'); setTimeout(() => u.setAttribute('href', '#i-copy'), 1500); }
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => {});
-  }
-  $$('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy, b)));
-  $$('[data-copy-json]').forEach(b => b.addEventListener('click', () =>
-    copy('{\n  "mcpServers": {\n    "isoline": { "command": "isoline", "args": ["serve"] }\n  }\n}', b)));
-
-  /* ---------- duplicate the ticker tape for a seamless loop ---------- */
-  const tape = $('#tape'); tape.innerHTML += tape.innerHTML;
-  $$('span', tape).slice(tape.children.length / 2).forEach(s => s.setAttribute('aria-hidden', 'true'));
-
-  /* ---------- ridgeline terrain ---------- */
-  function ridges(canvas, opts) {
-    const ctx = canvas.getContext('2d');
-    let W = 0, H = 0, dpr = 1, visible = true;
-    const m = { x: .7, y: .45, tx: .7, ty: .45 };
-    const size = () => { dpr = Math.min(window.devicePixelRatio || 1, canvas.clientWidth < 720 ? 1.25 : 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); };
-    const height = (u, v, t) => {
-      let h = 0;
-      for (const [px, py, s, a] of opts.peaks) {
-        const ox = px + .03 * Math.sin(t * .00025 + px * 9), oy = py + .02 * Math.cos(t * .0002 + py * 7);
-        const dx = u - ox, dy = (v - oy) * 1.4; h += a * Math.exp(-(dx * dx + dy * dy) / (2 * s * s));
-      }
-      if (opts.mouse) { const dx = u - m.x, dy = (v - m.y) * 1.4; h += opts.mouse * Math.exp(-(dx * dx + dy * dy) / .0098); }
-      return h + .05 * Math.sin(u * 22 + t * .0011 + v * 6) * Math.sin(v * 15 - t * .0007);
-    };
-    function draw(t) {
-      if (!W || !H) return;
-      m.x += (m.tx - m.x) * .06; m.y += (m.ty - m.y) * .06;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      const ink = css('--ink'), bg = css('--bg'), sig = css('--signal');
-      const n = W < 720 ? Math.ceil(opts.rows * .65) : opts.rows, top = H * opts.top, bottom = H * opts.bottom, amp = H * opts.amp, step = Math.max(4, W / 220);
-      const hot = Math.round(clamp(m.y) * (n - 1));
-      for (let r = 0; r < n; r++) {
-        const v = r / (n - 1), base = top + (bottom - top) * v, k = .35 + v * .65;
-        ctx.beginPath(); ctx.moveTo(0, base);
-        for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, base - amp * height(x / W, v, t) * k);
-        ctx.lineTo(W, H + 2); ctx.lineTo(0, H + 2); ctx.closePath();
-        ctx.fillStyle = bg; ctx.fill();
-        const isHot = opts.mouse && r === hot;
-        ctx.strokeStyle = isHot ? sig : ink; ctx.globalAlpha = isHot ? 1 : opts.alpha * (.25 + v * .75);
-        ctx.lineWidth = isHot ? 1.75 : 1; ctx.stroke(); ctx.globalAlpha = 1;
-      }
-    }
-    size();
-    addEventListener('resize', () => { size(); draw(performance.now()); });
-    if (opts.mouse) addEventListener('pointermove', e => {
-      const r = canvas.getBoundingClientRect(); if (e.clientY > r.bottom || e.clientY < r.top) return;
-      m.tx = clamp((e.clientX - r.left) / r.width); m.ty = clamp((e.clientY - r.top) / r.height, .2, .95);
-    }, { passive: true });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) draw(performance.now()); }).observe(canvas);
-    if (!still && matchMedia("(pointer:fine)").matches) { let last = 0; const loop = t => { if (visible && t - last > 50) { draw(t); last = t; } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
-    return () => draw(performance.now());
-  }
-  const redrawHero = ridges($('#ridges'), { rows: 46, top: .12, bottom: 1.02, amp: .34, alpha: .55, mouse: .55,
-    peaks: [[.7, .45, .13, 1], [.86, .62, .09, .7], [.5, .7, .16, .55], [.22, .55, .12, .4], [.95, .3, .1, .5]] });
-  const redrawFinal = ridges($('#ridges2'), { rows: 30, top: .25, bottom: 1.05, amp: .3, alpha: .35, mouse: 0,
-    peaks: [[.2, .5, .14, .9], [.8, .55, .14, .9], [.5, .8, .2, .5]] });
-
-  /* ---------- Altman gauge ---------- */
-  const Z = 3.936, ZMAX = 5, CX = 260, CY = 270, R = 200;
-  const ang = z => -90 + 180 * clamp(z / ZMAX);
-  const pt = (z, r) => { const a = (ang(z) - 90) * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
-  const arc = (z0, z1) => { const [x0, y0] = pt(z0, R), [x1, y1] = pt(z1, R); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
-  function buildGauge() {
-    const zones = [['#z-dis', 0, 1.1, css('--line-2')], ['#z-grey', 1.1, 2.6, css('--ink-3')], ['#z-safe', 2.6, ZMAX, css('--ink')]];
-    for (const [id, a, b, c] of zones) { const p = $(id); p.setAttribute('d', arc(a, b)); p.setAttribute('stroke', c); }
-    let g = '';
-    for (const [z, l] of [[0, '0'], [1.1, '1.1'], [2.6, '2.6'], [5, '5']]) { const [x, y] = pt(z, R + 34); g += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${l}</text>`; }
-    g += `<text x="${CX - R}" y="300" text-anchor="middle">DISTRESS</text><text x="${pt(1.85, R - 44)[0].toFixed(1)}" y="${(pt(1.85, R - 44)[1] + 4).toFixed(1)}" text-anchor="middle">GREY</text><text x="${CX + R}" y="300" text-anchor="middle">SAFE</text>`;
-    $('#ticks').innerHTML = g;
-  }
-  const needle = $('#needle'), znum = $('#znum');
-  const setZ = z => { needle.setAttribute('transform', `rotate(${ang(z).toFixed(2)} ${CX} ${CY})`); znum.textContent = z.toFixed(2); };
-  buildGauge(); setZ(Z);
-
-  /* ---------- DCF chart ---------- */
-  const FCF = [125.6, 138.1, 148.5, 155.9, 159.8], PV = [114.2, 114.2, 111.6, 106.5, 99.2];
-  const PV_TV = 1356.1, EQUITY = 1901.7, SHARES = 100;
-  const dcf = { grow: 1, disc: 1, tv: 1 };
-  function drawDcf() {
-    const s = dcf, W = 560, base = 316, scale = 1.25, bw = 50, gap = 16, x0 = 6;
-    let o = `<line x1="0" y1="${base}" x2="${W}" y2="${base}" style="stroke:var(--line-2)"/>`;
-    FCF.forEach((f, k) => {
-      const g = clamp(s.grow * 5 - k), v = f + (PV[k] - f) * s.disc, h = v * scale * g, x = x0 + k * (bw + gap);
-      o += `<rect x="${x}" y="${(base - h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4" style="fill:var(--ink)" opacity="${(1 - s.disc * k * .1).toFixed(2)}"/>`;
-      if (g > .7 && (s.disc === 0 || s.disc === 1)) o += `<text class="val" x="${x + bw / 2}" y="${(base - h - 9).toFixed(1)}" text-anchor="middle">${v.toFixed(1)}</text>`;
-      o += `<text x="${x + bw / 2}" y="${base + 22}" text-anchor="middle">Y${k + 1}</text>`;
-    });
-    const tx = x0 + 5 * (bw + gap) + 22, tw = W - tx, th = (base - 18) * s.tv;
-    if (s.tv > 0) {
-      o += `<rect x="${tx}" y="${(base - th).toFixed(1)}" width="${tw}" height="${th.toFixed(1)}" rx="6" style="fill:var(--signal)" opacity="${(.2 + .8 * s.tv).toFixed(2)}"/>`;
-      if (s.tv > .5) o += `<text x="${tx + tw / 2}" y="${(base - th + 28).toFixed(1)}" text-anchor="middle" style="fill:#fff">TERMINAL VALUE</text><text x="${tx + tw / 2}" y="${(base - th + 54).toFixed(1)}" text-anchor="middle" style="fill:#fff;font-size:18px">${PV_TV.toFixed(1)}</text><text x="${tx + tw / 2}" y="${(base - th + 76).toFixed(1)}" text-anchor="middle" style="fill:#fff;opacity:.85">71.3% of value</text>`;
-    }
-    o += `<text x="${tx + tw / 2}" y="${base + 22}" text-anchor="middle">TV · not to scale</text>`;
-    $('#dcf-svg').innerHTML = o;
-    $('#dcf-mode').textContent = s.disc < .5 ? 'projected' : s.tv < .5 ? 'discounted at 10%' : 'present value + terminal';
-    const done = s.disc >= 1 && s.tv >= 1;
-    $('#dcf-eq').textContent = done ? `$${(EQUITY / 1000).toFixed(2)}B` : '—';
-    $('#dcf-ps').textContent = done ? `$${(EQUITY / SHARES).toFixed(2)}` : '—';
-  }
-  drawDcf();
-
-  /* sensitivity grid: real run_dcf output for the synthetic company */
-  const SENS = { d: [8, 9, 10, 11, 12], g: [1.5, 2.5, 3.5],
-    v: [[22.29, 19.28, 16.98, 15.16, 13.69], [26.03, 21.98, 19.02, 16.75, 14.96], [31.43, 25.67, 21.69, 18.76, 16.53]] };
-  (() => {
-    let h = '<div class="hd rh">g / r</div>' + SENS.d.map(d => `<div class="hd">${d}%</div>`).join('');
-    SENS.g.forEach((g, gi) => {
-      h += `<div class="hd rh">${g}%</div>`;
-      SENS.v[gi].forEach((v, di) => {
-        const a = .06 + .62 * (v - 13.69) / (31.43 - 13.69), isBase = gi === 1 && di === 2;
-        h += `<div class="cell${isBase ? ' base' : ''}${a > .42 && !isBase ? ' dark' : ''}" style="--a:${a.toFixed(3)}">${v.toFixed(2)}</div>`;
-      });
-    });
-    $('#sens').innerHTML = h;
-  })();
-
-  themeBtnInit();
-  function themeBtnInit() {
-    const btn = $('#theme');
-    const sync = () => { btn.innerHTML = `<svg><use href="#i-${root.dataset.theme === 'dark' ? 'sun' : 'moon'}"/></svg>`;
-      btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      $('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#0A0A0A' : '#FFFFFF'; };
-    btn.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('isoline-theme', root.dataset.theme); } catch (e) {}
-      sync(); buildGauge(); redrawHero(); redrawFinal();
-    });
-    sync();
-  }
-
-  /* ---------- scroll-driven scenes ---------- */
-  const scenes = [];
-  const prog = $('#progress'), nav = $('#nav');
-  const phases = (p, n) => { const f = p * n, i = Math.min(n - 1, Math.floor(f)); return [i, clamp(f - i)]; };
-  function setStep(id, i, n, local, panelOf = x => x) {
-    const pi = panelOf(i);
-    $$(`#${id}-txt > div`).forEach((d, k) => d.classList.toggle('on', k === i));
-    $$(`#${id}-panels > .panel`).forEach((d, k) => { d.classList.toggle('on', k === pi); d.classList.toggle('past', k < pi); });
-    $(`#${id}-n`).textContent = `0${i + 1} / 0${n}`;
-    $(`#${id}-bar`).style.setProperty('--p', ((i + local) / n).toFixed(3));
-  }
-  if (!still) {
-    const rows = $$('#scan-panels .ledger tbody tr'), sigs = $$('#signals li'), fnum = $('#fnum'), withheld = $$('#withheld .na-val');
-    scenes.push([$('#scan'), p => {
-      const [i, l] = phases(p, 4);
-      setStep('scan', i, 4, l);
-      rows.forEach((r, k) => r.classList.toggle('in', i > 0 || clamp(l * 1.5) * rows.length > k));
-      const on = i > 1 ? 9 : i === 1 ? Math.min(9, Math.floor(clamp(l * 1.3) * 10)) : 0;
-      sigs.forEach((s, k) => s.classList.toggle('on', k < on)); fnum.textContent = on;
-      setZ(i > 2 ? Z : i === 2 ? Z * ease(clamp(l * 1.4)) : 0);
-      withheld.forEach((w, k) => { const t = i === 3 ? clamp(l * 1.8 - k * .3) : 0;
-        w.style.setProperty('--strike', clamp(t * 2).toFixed(3)); w.style.setProperty('--na', clamp(t * 2 - 1).toFixed(3)); });
-    }]);
-    const cells = $$('#sens .cell');
-    scenes.push([$('#dcf'), p => {
-      const [i, l] = phases(p, 3);
-      setStep('dcf', i, 3, l, x => (x < 2 ? 0 : 1));
-      if (i === 0) Object.assign(dcf, { grow: ease(clamp(l * 1.5)), disc: 0, tv: 0 });
-      else if (i === 1) Object.assign(dcf, { grow: 1, disc: ease(clamp(l * 2.2)), tv: ease(clamp(l * 2.2 - 1.1)) });
-      else Object.assign(dcf, { grow: 1, disc: 1, tv: 1 });
-      drawDcf();
-      cells.forEach((c, k) => c.classList.toggle('in', i === 2 && l * 1.7 > ((k % 5) + Math.floor(k / 5)) / 7));
-    }]);
-    const paper = $('#paper'), pimg = $('#paper-img'), feats = $$('#feats li');
-    scenes.push([$('#report'), p => {
-      const view = paper.clientHeight - 34, max = Math.max(0, pimg.clientHeight - view);
-      pimg.style.setProperty('--scroll', (ease(clamp(p * 1.1)) * max).toFixed(1));
-      paper.style.setProperty('--tilt', ((1 - clamp(p * 4)) * 8).toFixed(2));
-      feats.forEach((f, k) => f.classList.toggle('on', Math.floor(p * 4.4) >= k));
-    }]);
-  }
-  let queued = false;
-  function tick() {
-    queued = false;
-    const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
-    prog.style.transform = `scaleX(${(max > 0 ? scrollY / max : 0).toFixed(4)})`;
-    nav.classList.toggle('solid', scrollY > 40);
-    for (const [el, fn] of scenes) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -vh || r.top > vh * 2) continue;
-      fn(clamp(-r.top / Math.max(1, r.height - vh)));
-    }
-  }
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
-  addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', request);
-  $('#paper-img').addEventListener('load', request);
-  tick();
-
-  /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in'); io.unobserve(e.target);
-    if (e.target.id === 'chat') $$('.msg', e.target).forEach((m, k) => setTimeout(() => m.classList.add('in'), k * 650));
-  }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.rv, #chat').forEach(el => io.observe(el));
-
-  /* ---------- command terminal ---------- */
-  const CMDS = [
-    { k: 'scan', cmd: 'isoline scan AAPL', h: 'Scan a company', p: 'Runs every engine, prints tables and a rule-based summary, writes the Excel and HTML reports and opens the report.', chips: ['--json', '--export FILE', '--no-report', '--no-open'],
-      out: ['', '<span class="p"># example: real output for the synthetic sample company</span>', '<span class="p">──</span> <span class="c">Acme Industrial (synthetic sample)</span> <span class="p">── ACME ──</span>', ' Piotroski F-score        <span class="c">9</span>', ' Altman Z-score        <span class="c">3.94</span>', ' Revenue CAGR 3y      <span class="c">12.5%</span>', ' ROE (DuPont)         <span class="c">20.9%</span>', ' ROIC                   <span class="f">n/a</span>', '', ' Strong fundamentals (Piotroski F-score of 9).', ' Financially safe (Altman Z-score of 3.94).'] },
-    { k: 'compare', cmd: 'isoline compare TCS.NS INFY.NS', h: 'Compare two companies', p: 'Every metric side by side, with a combined Excel and HTML report.', chips: ['--export FILE', '--no-report', '--no-open'] },
-    { k: 'statements', cmd: 'isoline statements AAPL', h: 'Read the statements', p: 'Income statement, balance sheet and cash flow for up to four fiscal years, as reported. Costs in parentheses; lines a company did not report show n/a.', chips: ['--period ttm', '--currency EUR', '--provider', '--refresh', '--json', '--export FILE.csv'] },
-    { k: 'value', cmd: 'isoline value AAPL --discount 0.09', h: 'Estimate intrinsic value', p: 'A DCF with bear, base and bull cases, a sensitivity grid and margin of safety. Defaults are printed as assumptions. Illustrative, not a price target.', chips: ['--discount', '--growth', '--terminal', '--years', '--json'] },
-    { k: 'reverse', cmd: 'isoline reverse AAPL', h: 'What growth does the price imply?', p: 'Change the synthetic Acme price to test the growth required in year one. The command uses a matching quote unless you supply a price.', chips: ['--price', '--discount', '--terminal', '--years', '--json'] },
-    { k: 'peers', cmd: 'isoline peers AAPL HPQ DELL MSFT --export peers.html', h: 'Choose the peer group', p: 'See the median, middle half and percentile for each measure. Every row shows how many peers had comparable data.', chips: ['--json', '--export'] },
-    { k: 'watch', cmd: 'isoline watch add AAPL MSFT', h: 'Save a watchlist', p: 'Run isoline watch run to check these companies again. Your list stays on your computer.', chips: ['add', 'list', 'remove', 'run'] },
-    { k: 'cache', cmd: 'isoline cache info', h: 'Check local data', p: 'Inspect local snapshots. Use scan --refresh to request new statements or cache clear to remove cached responses.', chips: ['info', 'clear'] },
-    { k: 'screen', cmd: 'isoline screen IT --min-piotroski 7', h: 'Screen a sector', p: 'Filter an example sector universe (IT, Banking) by Piotroski score and debt/equity. Skipped tickers come with a reason.', chips: ['--universe', '--where', '--sort', '--limit', '--json', '--export FILE'] },
-    { k: 'check', cmd: 'isoline check INFY.NS', h: 'Quick health check', p: 'Just Piotroski F and Altman Z: the fastest way to decide whether a company deserves a full scan.', chips: ['ticker'] },
-    { k: 'tui', cmd: 'isoline tui', h: 'Terminal interface', p: 'A full-screen app with six modes, a command palette on Ctrl+K and session history. Needs pip install "isoline[tui]".', chips: ['Ctrl+K', 'six modes', 'history'] },
-    { k: 'powerbi', cmd: 'isoline powerbi --tickers INFY.NS TCS.NS --export portfolio.csv', h: 'Export to Power BI', p: 'Portfolio metrics, or red-flag details with --flags, as a tidy CSV ready to load.', chips: ['--tickers', '--export FILE', '--flags'] },
-  ];
-  const tabs = $('#tabs'), out = $('#term-out');
-  tabs.innerHTML = CMDS.map((c, i) => `<button class="term-tab" role="tab" id="tab-${c.k}" aria-controls="term-out" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${c.k}</button>`).join('');
-  out.setAttribute('role', 'tabpanel');
-  let run = 0;
-  // Reverse DCF on the same synthetic Acme data as the valuation section.
+  /* ------------------------------------------------------------ engine output
+     All of it comes from Isoline run on examples/make_sample_assets.py:synthetic().
+     tests/test_reverse.py re-runs the engine and compares these tables. */
+  const BASE_FCF = 111.7, FLO = 94, FHI = 216;      // chart range, USD millions
+  const BEAR = [118.6, 124.9, 130.4, 134.9, 138.2], BASE = [125.6, 138.1, 148.5, 155.9, 159.8], BULL = [129.1, 145.0, 158.1, 167.3, 171.4];
   const reverseCases = {
+    14: ['-1.24%', '110.28', '-7.15%', '4.23%'],
     15: ['1.74%', '113.61', '-4.31%', '7.35%'],
+    16: ['4.59%', '116.79', '-1.61%', '10.33%'],
+    17: ['7.31%', '119.83', '0.98%', '13.18%'],
+    18: ['9.93%', '122.75', '3.46%', '15.91%'],
+    19: ['12.44%', '125.56', '5.85%', '18.54%'],
     20: ['14.86%', '128.26', '8.15%', '21.07%'],
+    21: ['17.19%', '130.87', '10.37%', '23.51%'],
+    22: ['19.45%', '133.39', '12.52%', '25.88%'],
+    23: ['21.64%', '135.83', '14.60%', '28.16%'],
+    24: ['23.76%', '138.20', '16.61%', '30.38%'],
     25: ['25.82%', '140.49', '18.57%', '32.53%']
   };
-  const pricePicker = $('#reverse-price');
-  pricePicker.addEventListener('change', () => show(CMDS.findIndex(c => c.k === 'reverse'), false));
-  function show(i, animate) {
-    const c = { ...CMDS[i] }, me = ++run;
-    $('#reverse-demo').hidden = c.k !== 'reverse';
-    if (c.k === 'reverse') {
-      const price = pricePicker.value;
-      const [growth, flow, low, high] = reverseCases[price];
-      c.cmd += ' --price ' + price;
-      c.out = ['', '<span class="p"># Synthetic Acme Industrial · USD</span>',
-        ' Price per share          $' + price,
-        ' Year-one FCF growth      <span class="f">' + growth + '</span>',
-        ' Year-one cash flow       $' + flow + 'M',
-        ' Terminal growth          2.5% by year 5', '',
-        ' Discount rate      Implied growth',
-        '  9%                ' + low,
-        ' 10%                <span class="f">' + growth + '</span>',
-        ' 11%                ' + high];
+  const reverseFlows = {
+    14: [110.3, 110.0, 110.6, 112.4, 115.2],
+    15: [113.6, 115.8, 118.3, 121.0, 124.0],
+    16: [116.8, 121.5, 125.9, 129.7, 132.9],
+    17: [119.8, 127.2, 133.4, 138.3, 141.8],
+    18: [122.8, 132.7, 140.9, 147.0, 150.7],
+    19: [125.6, 138.1, 148.4, 155.8, 159.7],
+    20: [128.3, 143.4, 155.8, 164.5, 168.6],
+    21: [130.9, 148.6, 163.2, 173.3, 177.6],
+    22: [133.4, 153.7, 170.5, 182.0, 186.6],
+    23: [135.8, 158.7, 177.9, 190.8, 195.6],
+    24: [138.2, 163.7, 185.2, 199.6, 204.6],
+    25: [140.5, 168.6, 192.4, 208.5, 213.7]
+  };
+
+  /* ------------------------------------------------------------------- field
+     52 lines, drawn once per frame. Every beat of the page is a formation: a function that
+     says where each point of each line belongs. Scrolling blends one formation into the next. */
+  const N = 51, V = 51, L = 52, M = 121;            // 51 ink lines + the signal line, 121 points each
+  const cv = $('#field'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const make = () => ({ x: new Float32Array(L * M), y: new Float32Array(L * M), a: new Float32Array(L), w: new Float32Array(L), f: new Float32Array(L), d: new Float32Array(L).fill(1), order: null });
+  const A = make(), B = make(), O = make();
+  const U = Float32Array.from({ length: M }, (_, j) => j / (M - 1));
+
+  // Closed shapes start at the bottom centre and run clockwise, so a ring opens into a flat line.
+  const rectAt = (() => {
+    const t = [];
+    for (let j = 0; j < M; j++) {
+      if (j <= 15) t.push([.5 - .5 * j / 15, 1]); else if (j <= 45) t.push([0, 1 - (j - 15) / 30]);
+      else if (j <= 75) t.push([(j - 45) / 30, 0]); else if (j <= 105) t.push([1, (j - 75) / 30]); else t.push([1 - .5 * (j - 105) / 15, 1]);
     }
-    $$('.term-tab', tabs).forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-    out.setAttribute('aria-labelledby', `tab-${c.k}`);
-    $('#term-h').textContent = c.h; $('#term-p').textContent = c.p;
-    $('#term-chips').innerHTML = c.chips.map(x => `<span class="chip">${x}</span>`).join('');
-    const prompt = '<span class="p">~ $</span> ';
-    const finish = () => {
-      out.innerHTML = prompt + `<span class="c">${c.cmd}</span>` + (c.out ? '\n' + c.out.join('\n') : '') + '\n' + prompt + '<span class="caret"></span>' +
-        '<button class="copy-mini" aria-label="Copy command"><svg><use href="#i-copy"/></svg></button>';
-      $('.copy-mini', out).addEventListener('click', e => copy(c.cmd, e.currentTarget));
+    return t;
+  })();
+
+  /* the mountain: a main summit and a lower one on its shoulder, as contour rings */
+  const SIDE = 10, MAIN = N - SIDE, SA = 2.45;
+  const level = i => (i < MAIN ? i / (MAIN - 1) : .37 + (i - MAIN) * .034);
+  const reach = (h, th) => {
+    const base = .035 + .965 * Math.pow(1 - h, 1.12);
+    const wob = 1 + .13 * Math.sin(2 * th + 1.1 + h * 1.3) + .06 * Math.sin(3 * th + 2.4 - h * 2.2) + .025 * Math.sin(5 * th + h * 5);
+    let q = th - SA; q = Math.atan2(Math.sin(q), Math.cos(q));
+    return base * wob + (1 - smooth(.25, .4, h)) * .36 * Math.exp(-(q * q) / .16);
+  };
+  const mountOrder = [...Array(N).keys()].sort((a, b) => level(a) - level(b));
+  function ringPoint(h, th, side) {
+    if (side < 0) { const r = reach(h, th); return [r * Math.cos(th) + .07 * h, r * Math.sin(th) - .05 * h]; }
+    const r = .2 * Math.pow(1 - side / SIDE, .9) * (1 + .1 * Math.sin(2 * th + 1) + .05 * Math.sin(3 * th));
+    return [.80 * Math.cos(SA) + r * Math.cos(th), .80 * Math.sin(SA) + r * Math.sin(th)];
+  }
+  function mountain(F, o) {
+    const ct = Math.cos(o.tilt), st = Math.sin(o.tilt);
+    const put = (i, h, side) => {
+      for (let j = 0; j < M; j++) {
+        const th = Math.PI / 2 + U[j] * TAU, [mx, my] = ringPoint(h, th - o.yaw, side);
+        const cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), X = mx * cy - my * sy, Y = mx * sy + my * cy, z = h * .92 * o.rise;
+        const k = 1 / (1 - (Y * st + z * ct) * .16);
+        F.x[i * M + j] = o.cx + X * o.s * k; F.y[i * M + j] = o.cy + (Y * ct - z * st) * o.s * k;
+      }
     };
-    if (!animate || still) return finish();
-    let n = 0;
-    (function type() {
-      if (me !== run) return;
-      n++; out.innerHTML = prompt + `<span class="c">${c.cmd.slice(0, n)}</span><span class="caret"></span>`;
-      if (n < c.cmd.length) setTimeout(type, 20 + Math.random() * 28); else setTimeout(() => { if (me === run) finish(); }, 240);
+    for (let i = 0; i < N; i++) {
+      const h = level(i), side = i < MAIN ? -1 : i - MAIN;
+      put(i, h, side);
+      F.a[i] = (i % 5 === 0 ? .95 : .5) * o.alpha; F.w[i] = i % 5 === 0 ? 1.5 : 1; F.f[i] = 1; F.d[i] = 1;
+    }
+    put(V, o.cut, -1);
+    F.a[V] = 1; F.w[V] = 2.6; F.f[V] = o.dot; F.d[V] = 1;
+    // the signal ring is painted at its own height, so the terrain above hides its far side
+    const at = mountOrder.findIndex(i => level(i) > o.cut);
+    F.order = [...mountOrder]; F.order.splice(at < 0 ? N : at, 0, V);
+  }
+
+  const hline = (F, i, x0, x1, y) => { for (let j = 0; j < M; j++) { F.x[i * M + j] = mix(x0, x1, U[j]); F.y[i * M + j] = y; } };
+  const flat = (F, i, a, w) => { F.a[i] = a; F.w[i] = w; F.f[i] = 0; F.d[i] = 1; };
+
+  const FORMS = {
+    mountain(F, b, r, p, t) {
+      const narrow = W < 861, turn = still ? 0 : ease(smooth(.08, .72, p));
+      const auto = .5 + .36 * Math.sin((t - t0) * .0004);
+      cutLevel += ((ptr.on && p < .3 ? clamp(1 - (ptr.y / H - .12) / .8) : auto) - cutLevel) * .045;
+      const up = still ? 1 : ease(clamp((t - t0) / 1900));
+      mountain(F, {
+        cx: mix(narrow ? W * .5 : W * .74, W * .5, turn) , cy: r.top + mix(narrow ? Math.max(H * .95, copyEnd + Math.min(W * .52, H * .34) * .97) : H * .66, H * (narrow ? .44 : .5), turn),
+        s: mix(narrow ? Math.min(W * .52, H * .34) : Math.min(W * .335, H * .62), Math.min(W, H) * (narrow ? .42 : .37), turn),
+        tilt: mix(1.08 + (still ? 0 : ptr.ny * .05), 0, turn), yaw: t * .00006 + ptr.nx * .16 * (1 - turn), rise: up, alpha: 1,
+        cut: mix(still ? .56 : mix(.02, .06 + .84 * cutLevel, up), 1, smooth(.35, .8, p)), dot: smooth(.7, .8, p)
+      });
+      F.w[V] = mix(2.6, 6, smooth(.7, .82, p));
+      if (up < 1) {                                   // the signal line leaves the headline and becomes a level
+        const u = oneRect(), k = ease(clamp((t - t0 - 250) / 1500));
+        for (let j = 0; j < M; j++) { const q = V * M + j; F.x[q] = mix(mix(u.left, u.right, U[j]), F.x[q], k); F.y[q] = mix(u.bottom, F.y[q], k); }
+        F.w[V] = mix(5, 2.6, k);
+        if (k < 1) { F.order.splice(F.order.indexOf(V), 1); F.order.push(V); }
+      }
+    },
+    ledger(F, b, r, p) {
+      const n = b.rows.length;
+      for (let i = 0; i < N; i++) {
+        const k = Math.floor(i * n / N), first = i === 0 || Math.floor((i - 1) * n / N) !== k;
+        hline(F, i, r.left, r.right, r.top + b.rows[k]); flat(F, i, first ? .3 : 0, 1);
+      }
+      const q = clamp(p * 1.35) * (n - 1), k = Math.min(n - 2, Math.floor(q));
+      hline(F, V, r.left, r.right, r.top + mix(b.rows[k], b.rows[k + 1], ease(q - k))); flat(F, V, 1, 2.6);
+    },
+    rings(F, b, r, p, t) {
+      const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, R = Math.min(r.width, r.height) / 2 - 4;
+      const rad = q => R * (.34 + .66 * q / 9);
+      const wob = (th, q) => 1 + (.022 * Math.sin(2 * th + q * .32 + t * .00016) + .013 * Math.sin(3 * th - q * .5)) ;
+      const q = still ? 9 : clamp(p * 1.3) * 9.4, lit = Math.min(9, Math.floor(q));
+      const ring = (i, v) => { for (let j = 0; j < M; j++) { const th = Math.PI / 2 + U[j] * TAU, k = rad(v) * wob(th, v); F.x[i * M + j] = cx + k * Math.cos(th); F.y[i * M + j] = cy + k * Math.sin(th); } };
+      for (let i = 0; i < N; i++) {
+        const k = Math.min(9, Math.floor(i / 5) + 1), sub = i % 5; ring(i, i < 45 ? k - sub / 5 : 9);
+        const on = smooth(k - .5, k + .1, q);
+        flat(F, i, i >= 45 ? 0 : sub ? mix(.09, .38, on) : mix(.24, 1, on), sub ? 1 : mix(1, 1.8, on));
+      }
+      const c = Math.min(9, lit), e = lit >= 9 ? 9 : mix(c, c + 1, smooth(.62, 1, q - c)); ring(V, Math.max(.2, e)); flat(F, V, 1, 3);
+    },
+    ruler(F, b, r, p) {
+      const z = zAt(p);
+      for (let i = 0; i < N; i++) {
+        const x = mix(r.left, r.right, i / 50), len = r.height * (i % 10 === 0 ? .58 : i % 5 === 0 ? .42 : .27);
+        for (let j = 0; j < M; j++) { F.x[i * M + j] = x; F.y[i * M + j] = r.bottom - len * (1 - U[j]); }
+        flat(F, i, i < 11 ? .34 : i < 26 ? .6 : 1, i % 10 === 0 ? 2 : 1.3);
+      }
+      const x = mix(r.left, r.right, z / 5);
+      for (let j = 0; j < M; j++) { F.x[V * M + j] = x; F.y[V * M + j] = mix(r.top + (W < 861 ? 58 : 2), r.bottom, U[j]); }
+      flat(F, V, 1, 4);
+    },
+    flow(F, b, r, p, t) {
+      for (let i = 0; i < N; i++) { for (let j = 0; j < M; j++) { const u = U[j]; F.x[i * M + j] = mix(-20, W + 20, u); F.y[i * M + j] = r.top + flowY(i, mix(-20, W + 20, u) / W, r.height, t); } flat(F, i, i % 5 === 0 ? .75 : .34, i % 5 === 0 ? 1.4 : 1); }
+      const half = Math.min(230, W * .34) ;
+      hline(F, V, -20, W / 2 - half, (r.top + r.bottom) / 2); flat(F, V, 1, 3); F.d[V] = still ? 1 : ease(clamp(p * 2));
+    },
+    fan(F, b, r, p) {
+      const pad = fanPad(), open = still ? 1 : ease(clamp(p * 1.8 + .06));
+      const Y = v => r.bottom - (v - FLO) / (FHI - FLO) * r.height;
+      const at = (f, u) => { const s = u * 5, k = Math.min(4, Math.floor(s)), q = s - k, g = n => (n < 0 ? BASE_FCF : n === 0 ? BASE_FCF : f[Math.min(4, n - 1)]);
+        const a = g(k - 1), b1 = g(k), c = g(k + 1), d = g(k + 2); return b1 + .5 * q * (c - a + q * (2 * a - 5 * b1 + 4 * c - d + q * (3 * (b1 - c) + d - a))); };
+      for (let i = 0; i < N; i++) {
+        const lo = i <= 33 ? BEAR : BASE, hi = i <= 33 ? BASE : BULL, k = i <= 33 ? i / 33 : (i - 33) / 17, path = lo.map((v, n) => mix(BASE[n], mix(v, hi[n], k), open));
+        for (let j = 0; j < M; j++) { F.x[i * M + j] = mix(r.left, r.right - pad, U[j]); F.y[i * M + j] = Y(at(path, U[j])); }
+        const key = i === 0 || i === 33 || i === 50; flat(F, i, key ? 1 : i % 3 === 0 ? .42 : 0, key ? 1.7 : 1);
+      }
+      for (let j = 0; j < M; j++) { F.x[V * M + j] = mix(r.left, r.right - pad, U[j]); F.y[V * M + j] = Y(at(implied, U[j])); }
+      flat(F, V, 1, 4);
+    },
+    sheets(F, b, r, p) {
+      const s = still ? .1 : mix(1, .1, ease(clamp(p * 2.4)));
+      for (let i = 0; i < N; i++) {
+        const o = (N - 1 - i) * s * (W < 861 ? .8 : 1.7);
+        for (let j = 0; j < M; j++) { F.x[i * M + j] = mix(r.left, r.right, rectAt[j][0]) + o; F.y[i * M + j] = mix(r.top, r.bottom, rectAt[j][1]) - o * .8; }
+        F.a[i] = i === N - 1 ? 1 : mix(.04, .45, s); F.w[i] = 1; F.f[i] = 2; F.d[i] = 1;
+      }
+      const x = r.left - 14, q = still ? 1 : clamp(p * 1.15);
+      for (let j = 0; j < M; j++) { F.x[V * M + j] = x; F.y[V * M + j] = mix(r.top, mix(r.top + 2, r.bottom, q), U[j]); }
+      flat(F, V, 1, 4);
+    },
+    finale(F, b, r, p, t) {
+      const narrow = W < 861, turn = still ? 1 : ease(clamp(p * 1.25)), top = r.top;
+      mountain(F, { cx: narrow ? W * .55 : W * .7, cy: top + mix(H * (narrow ? .3 : .5), H * (narrow ? .4 : .74), turn), s: mix(Math.min(W, H) * .5, narrow ? Math.min(W * .56, H * .32) : Math.min(W * .36, H * .66), turn),
+        tilt: 1.12 * turn, yaw: t * .00006, rise: 1, alpha: 1, cut: mix(1, .5 - .34 * Math.cos(t * .0005), smooth(.25, .7, still ? 1 : p)), dot: 1 - smooth(.2, .3, still ? 1 : p) });
+      F.w[V] = 4;
+    }
+  };
+  let cutLevel = .3, implied = [...BASE], t0 = performance.now();
+  const Z = [1.1739, .8922, .8842, .9857];
+  const zAt = p => { if (still) return 3.936; const q = clamp(p * 1.35) * 4; let z = 0; Z.forEach((v, k) => { z += v * ease(clamp((q - k) * 1.25)); }); return z; };
+  const fanPad = () => (W < 861 ? 136 : 170);
+  const oneEl = $('#one'), oneRect = () => { const q = oneEl.getBoundingClientRect(); return { left: q.left, right: q.right, bottom: q.bottom + 4 }; };
+  // horizontal flow that parts around the centre, where the missing value sits
+  function flowY(i, u, h, t) {
+    const v = i / (N - 1), c = v - .5, s = c < 0 ? -1 : 1, aspect = W / Math.max(1, h), dx = (u - .5) * aspect;
+    const part = s * .24 * Math.exp(-(dx * dx) / (2 * .36 * .36 * Math.max(.5, Math.min(1.3, aspect * .55)))) * (1 - Math.abs(c) * 1.72);
+    return h * (.5 + c + part * (i === 25 ? 1 : 1) + .014 * Math.sin(u * 7 + v * 5 + t * .00035) * (1 - Math.exp(-dx * dx * 3)));
+  }
+
+  /* ------------------------------------------------------------------- beats */
+  const heroCopy = $('#hero-copy');
+  const beats = $$('.beat').map(el => ({ el, form: el.dataset.form, ground: el.dataset.groundIs, stage: $('.stage', el), slot: $('.slot', el) || $('.stage', el), top: 0, h: 0, p: 0, rows: [], rect: null }));
+  const solids = $$('.solid, footer');
+  const by = f => beats.find(b => b.form === f);
+  let vh = innerHeight, copyEnd = 0, solidTops = [], sSmooth = scrollY, dirty = true;
+  function measure() {
+    dpr = Math.min(devicePixelRatio || 1, innerWidth < 861 ? 2 : 1.75);
+    W = root.clientWidth; H = cv.clientHeight; vh = $('.stage').clientHeight || innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    for (const b of beats) { const r = b.el.getBoundingClientRect(); b.top = r.top + scrollY; b.h = r.height; }
+    const L0 = by('ledger'), s = L0.slot.getBoundingClientRect();
+    L0.rows = $$('tr', L0.slot).map(tr => tr.getBoundingClientRect().bottom - s.top);
+    solidTops = solids.map(el => { const r = el.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; });
+    const f = by('fan').slot; $('.years').style.setProperty('--pad', fanPad() - 24 + 'px');
+    $$('.end', f).forEach(e => { e.style.transform = `translateY(${(f.clientHeight * (1 - (e.dataset.v - FLO) / (FHI - FLO)) - 8).toFixed(1)}px)`; });
+    copyEnd = heroCopy.offsetTop + heroCopy.offsetHeight;
+    dirty = true;
+  }
+
+  /* pointer: moves the level in the hero and plucks the lines everywhere else */
+  const ptr = { x: 0, y: 0, nx: 0, ny: 0, tx: 0, ty: 0, on: false, v: 0 };
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    addEventListener('pointermove', e => { ptr.v = Math.min(1, ptr.v + Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) / 260); ptr.x = e.clientX; ptr.y = e.clientY; ptr.tx = e.clientX / W - .5; ptr.ty = e.clientY / H - .5; ptr.on = true; }, { passive: true });
+    document.addEventListener('pointerleave', () => { ptr.on = false; });
+  }
+
+  /* colours are read from the page only while the ground is changing */
+  let ink = [244, 244, 242], bg = [10, 10, 10], sig = [255, 74, 28], colourUntil = 0, ground = '';
+  const rgb = s => { const m = s.trim(); if (m[0] === '#') return [1, 3, 5].map(k => parseInt(m.slice(k, k + 2), 16)); return m.match(/[\d.]+/g).slice(0, 3).map(Number); };
+  function setGround(g, now) {
+    if (g === ground) return; ground = g; body.dataset.ground = g; colourUntil = now + 800;
+  }
+  const meta = $('meta[name="theme-color"]'), nav = $('#nav');
+
+  /* DOM that belongs to a beat, driven by the same progress value as the lines */
+  const define = $('#define'), rows = $$('.ledger tr'), tests = $$('#tests li'), fnum = $('#fnum'), znum = $('#znum'), zout = $('#zout'), sums = $$('#sum li'), tags = $$('.tag'), sheet = $('#sheet div'), img = $('#sheet-img');
+  const DOM = {
+    mountain(b, p) {
+      const o = 1 - smooth(.1, .34, p); heroCopy.style.opacity = o; heroCopy.style.transform = `translateY(${(-60 * (1 - o)).toFixed(1)}px)`; heroCopy.style.visibility = o < .02 ? 'hidden' : '';
+      define.style.opacity = smooth(.6, .78, p);
+    },
+    ledger(b, p) { const k = clamp(p * 1.35) * (b.rows.length - 1); rows.forEach((r, i) => r.classList.toggle('in', i === 0 || k >= i - .35)); },
+    rings(b, p) { const q = Math.min(9, Math.floor(clamp(p * 1.3) * 9.4)); fnum.textContent = q; tests.forEach((l, i) => { l.classList.toggle('on', i < q); l.classList.toggle('now', i === q - 1); }); },
+    ruler(b, p) { const z = zAt(p), q = clamp(p * 1.35) * 4; znum.textContent = z.toFixed(2); zout.style.setProperty('--x', (z / 5 * 100).toFixed(2) + '%'); znum.style.transform = W < 861 ? `translateX(${(-z / 5 * 100).toFixed(2)}%)` : ''; sums.forEach((l, i) => l.classList.toggle('on', q > i + .08)); },
+    sheets(b, p) { const max = Math.max(0, img.clientHeight - sheet.clientHeight); sheet.style.setProperty('--show', b.arrive ?? 1); sheet.style.setProperty('--scroll', (ease(clamp((p - .22) / .78)) * max).toFixed(1)); }
+  };
+
+  /* ------------------------------------------------------------------ frame */
+  const slotRect = b => { const r = b.slot.getBoundingClientRect(); return r; };
+  const run = (F, b, t) => { F.order = null; F.d.fill(1); FORMS[b.form](F, b, slotRect(b), b.p, t); };
+  function paint(F) {
+    const order = F.order || [...Array(L).keys()], tint = k => bg.map((c, n) => Math.round(mix(c, ink[n], k)));
+    for (const i of order) {
+      const a = F.a[i], f = F.f[i]; if (a < .01 && f < .01) continue;
+      const n = Math.max(2, Math.round(F.d[i] * (M - 1)) + 1), q = i * M;
+      let lo = 1e9, hi = -1e9; for (let j = 0; j < n; j += 10) { const y = F.y[q + j]; if (y < lo) lo = y; if (y > hi) hi = y; }
+      if (hi < -80 || lo > H + 80) continue;
+      ctx.beginPath(); ctx.moveTo(F.x[q], F.y[q]); for (let j = 1; j < n; j++) ctx.lineTo(F.x[q + j], F.y[q + j]);
+      if (f > .01) {
+        const c = i === V ? sig : f > 1.01 ? bg : tint(.015 + .11 * level(i));
+        ctx.globalAlpha = clamp(f); ctx.fillStyle = `rgb(${c})`; ctx.fill();
+      }
+      ctx.globalAlpha = a; ctx.lineWidth = F.w[i]; ctx.strokeStyle = `rgb(${i === V ? sig : ink})`; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function blend(m) {
+    for (let i = 0; i < L; i++) {
+      const lag = i === V ? 0 : (i / N) * .38, t = ease(clamp((m - lag) / (1 - .38))), q = i * M, lift = Math.sin(t * Math.PI) * 26 * ((i % 7) - 3) / 3;
+      for (let j = 0; j < M; j++) { O.x[q + j] = mix(A.x[q + j], B.x[q + j], t); O.y[q + j] = mix(A.y[q + j], B.y[q + j], t) + lift * Math.sin(U[j] * Math.PI); }
+      O.a[i] = Math.max(mix(A.a[i], B.a[i], t), .5 * Math.sin(Math.PI * t)); O.w[i] = mix(A.w[i], B.w[i], t); O.d[i] = mix(A.d[i], B.d[i], t);
+      O.f[i] = A.f[i] * (1 - smooth(0, .3, t)) + B.f[i] * smooth(.7, 1, t);
+    }
+    O.order = m < .5 ? A.order : B.order; return O;
+  }
+  function pluck(F) {
+    if (ptr.v < .02) return; const R = 150, amp = 20 * ptr.v;
+    for (let q = 0; q < L * M; q++) { const dx = F.x[q] - ptr.x, dy = F.y[q] - ptr.y, d2 = dx * dx + dy * dy; if (d2 > R * R * 4) continue; const g = amp * Math.exp(-d2 / (R * R * .5)), d = Math.sqrt(d2) + 12; F.x[q] += dx / d * g; F.y[q] += dy / d * g; }
+  }
+
+  // keep small text clear of the lines on the first and last scenes
+  function clear(b, k) {
+    const narrow = W < 861, r = b.stage.getBoundingClientRect(), first = b.form === 'mountain';
+    const g = !narrow ? ctx.createLinearGradient(W * .22, 0, W * .6, 0) : first ? ctx.createLinearGradient(0, r.top + copyEnd - 30, 0, r.top + copyEnd + 40) : ctx.createLinearGradient(0, r.top + H, 0, r.top + H * .45);
+    g.addColorStop(0, `rgba(0,0,0,${.92 * k})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, r.top, W, r.height); ctx.globalCompositeOperation = 'source-over';
+  }
+
+  let last = 0, parked = false;
+  function frame(t) {
+    const dt = Math.min(60, t - last); last = t;
+    const y = scrollY; sSmooth += (y - sSmooth) * (still ? 1 : 1 - Math.exp(-dt / 85)); if (Math.abs(y - sSmooth) < .3) sSmooth = y;
+    ptr.nx += (ptr.tx - ptr.nx) * .05; ptr.ny += (ptr.ty - ptr.ny) * .05; ptr.v *= Math.exp(-dt / 260);
+
+    // which ground is under the bar, and which beat owns the screen
+    const under = solidTops.findIndex(([a, b]) => y + 32 >= a && y + 32 < b);
+    let k = 0; beats.forEach((b, i) => { if (sSmooth + vh * .5 >= b.top) k = i; });
+    setGround(beats[k].ground, t);
+    const ng = under >= 0 ? solids[under].dataset.ground : beats.reduce((g, b) => (y + 32 >= b.top ? b.ground : g), 'ink');
+    if (nav.dataset.ground !== ng) { nav.dataset.ground = ng; meta.content = { ink: '#0A0A0A', paper: '#FFFFFF', signal: '#FF4A1C' }[ng]; }
+    if (t < colourUntil || dirty) { const s = getComputedStyle(body); ink = rgb(s.getPropertyValue('--ink')); bg = rgb(s.getPropertyValue('--bg')); sig = rgb(s.getPropertyValue('--accent')); }
+
+    // nothing to draw while an opaque section covers the whole window
+    const covered = solidTops.some(([a, b], i) => { let e = b; for (let n = i + 1; n < solidTops.length && Math.abs(solidTops[n][0] - e) < 2; n++) e = solidTops[n][1]; return a <= y && e >= y + H; });
+    if (covered) { if (!parked) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); parked = true; } return; }
+    parked = false;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+
+    if (still) {
+      for (const b of beats) { b.p = 1; if (b.form === 'mountain') b.p = 0; const r = b.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue;
+        ctx.save(); ctx.beginPath(); ctx.rect(0, r.top, W, r.height); ctx.clip(); run(A, b, 0); paint(A); if (b.form === 'mountain' || b.form === 'finale') clear(b, 1); ctx.restore(); }
+      placeTags(0); dirty = false; return;
+    }
+
+    for (const b of beats) b.p = clamp((sSmooth - b.top) / Math.max(1, b.h - vh));
+    let c = 0; beats.forEach((b, i) => { if (sSmooth >= b.top) c = i; });
+    const next = beats[c + 1], gap = next ? next.top - sSmooth : 1e9;
+    const adjoining = next && Math.abs(beats[c].top + beats[c].h - next.top) < 4;
+    const m = adjoining ? clamp(1 - gap / vh) : 0;
+    for (const b of beats) b.arrive = 1;
+    if (next) next.arrive = smooth(.86, 1, m);
+    for (let i = Math.max(0, c - 1); i <= Math.min(beats.length - 1, c + 1); i++) if (DOM[beats[i].form]) DOM[beats[i].form](beats[i], beats[i].p);
+    const target = reverseFlows[price.value]; for (let n = 0; n < 5; n++) implied[n] += (target[n] - implied[n]) * (1 - Math.exp(-dt / 90));
+
+    let F, drawn = beats[c].form;
+    if (next && !adjoining && y + H > next.top) { run(A, next, t); F = A; drawn = next.form; }      // arriving from under an opaque section
+    else if (m > 0) { run(A, beats[c], t); run(B, next, t); F = m >= 1 ? B : blend(m); }
+    else { run(A, beats[c], t); F = A; }
+    if (beats[c].form !== 'mountain') pluck(F);
+    paint(F);
+    if (c === 0 && beats[0].p < .4) clear(beats[0], 1 - smooth(.1, .36, beats[0].p)); else if (drawn === 'finale') clear(by('finale'), 1);
+    if (beats[c].form === 'flow' || (next && next.form === 'flow')) placeTags(t);
+    dirty = false;
+  }
+  function placeTags(t) {
+    const r = by('flow').slot; const h = r.clientHeight;
+    for (const g of tags) { const half = g.offsetWidth / 2 + 8, u = clamp(parseFloat(g.style.getPropertyValue('--l')) / 100 * W, half, W - half) / W, i = +g.dataset.i, y0 = flowY(i, u, h, t), y1 = flowY(i, u + .01, h, t);
+      g.style.left = (u * W).toFixed(1) + 'px'; g.style.transform = `translate(-50%, -50%) translateY(${y0.toFixed(1)}px) rotate(${Math.atan2(y1 - y0, W * .01).toFixed(4)}rad)`; }
+  }
+
+  /* ------------------------------------------------------- price and answer */
+  const price = $('#price'), pout = $('#pout'), gout = $('#gout'), band = $('#band');
+  price.addEventListener('input', () => {
+    const [g, , lo, hi] = reverseCases[price.value];
+    pout.textContent = '$' + price.value; gout.textContent = g.replace('-', '−'); band.textContent = `Discounted at 10%. It would be ${lo} at 9%, or ${hi} at 11%.`.replace(/-/g, '−');
+    if (still) { implied = [...reverseFlows[price.value]]; request(); }
+  });
+  implied = [...reverseFlows[20]];
+
+  /* ---------------------------------------------------------------- terminal */
+  const OUT = {
+    scan: { real: true, cmd: 'isoline scan ACME', out: `{Acme Industrial (synthetic sample)}
+
+Piotroski F-score            {9}
+Altman Z-score            {3.94}
+Debt / Equity             {1.07}
+Current ratio             {1.89}
+Interest coverage        {13.89}
+Revenue CAGR 3y          {12.5%}
+ROE (DuPont)             {20.9%}
+FCF margin               {10.1%}
+ROIC                       [[n/a]]
+
+Strong fundamentals (Piotroski F-score of 9).
+Financially safe (Altman Z-score of 3.94).
+Note: Beneish M-score not reported:
+required inputs are missing.` },
+    statements: { real: true, cmd: 'isoline statements ACME', out: `{Income statement, USD millions}
+                  FY2024   FY2023   FY2022
+Revenue            {1,480}    1,320    1,190
+Cost of revenue    {(880)}    (800)    (735)
+Gross profit         {600}      520      455
+Operating income     {250}      205      165
+Net income           {180}      143      111
+
+{Cash flow statement}
+Operating cash       {240}      190      150
+Capex               {(90)}     (80)     (75)
+Free cash flow *     {150}      110       75
+
+* Computed from reported lines` },
+    value: { real: true, cmd: 'isoline value ACME', out: `Base free cash flow   {USD 111.67M}
+Year-1 growth               {12.5%}
+Terminal growth              {2.5%}
+Discount rate               {10.0%}
+
+Scenario   Growth   Discount   Per share
+Bear         6.2%      11.0%       {14.64}
+Base        12.5%      10.0%       [[19.02]]
+Bull        15.6%       9.0%       {23.49}
+
+Value from terminal           {71%}
+
+Illustrative estimate from stated assumptions;
+not a price target or investment advice.` },
+    reverse: { real: true, cmd: 'isoline reverse ACME --price 20', out: `Implied year-one FCF growth: [[14.86%]]
+
+Year   Required growth   Projected FCF
+1               {14.86%}         128.26M
+2               {11.77%}         143.35M
+3                {8.68%}         155.79M
+4                {5.59%}         164.50M
+5                {2.50%}         168.61M
+
+Discount rate   Implied growth
+ 9.00%                   {8.15%}
+10.00%                  {14.86%}
+11.00%                  {21.07%}` },
+    check: { real: true, cmd: 'isoline check ACME', out: `Piotroski F-score: {9}
+Altman Z-score: {3.94}
+Note: Beneish M-score not reported:
+required inputs are missing.
+Note: ROIC not reported: EBIT or invested
+capital unavailable or not positive.` },
+    info: { real: true, cmd: 'isoline info', out: `Version: {0.10.0}
+Data source: Yahoo Finance (yfinance);
+SEC EDGAR fallback for US tickers
+Coverage: financial statements, valuation,
+health, growth, quality, red flags, DCF` },
+    peers: { cmd: 'isoline peers AAPL MSFT HPQ DELL', out: `{isoline peers AAPL MSFT HPQ DELL --export peers.html}
+{isoline peers AAPL MSFT HPQ DELL --json}
+
+The first ticker is the subject. The rest
+are its peers. Each measure needs at least
+two peers with usable data.` },
+    compare: { cmd: 'isoline compare AAPL MSFT', out: `{isoline compare AAPL MSFT --export out.xlsx}
+{isoline compare AAPL MSFT --no-report}` },
+    screen: { cmd: 'isoline screen IT --min-piotroski 7', out: `{isoline screen IT --min-piotroski 6 --max-de 1.0}
+{isoline screen --universe tech.csv}
+  {--where "fcf_margin>0.10" --export screen.csv}
+{isoline screen --universe IT}
+  {--where "piotroski>=7 and altman_z>3"}
+  {--sort=-roe --limit 5 --json}
+
+IT and Banking are small example lists,
+not the whole market.` },
+    watch: { cmd: 'isoline watch add AAPL MSFT', out: `{isoline watch list}
+{isoline watch run --where "roe>0.12" --sort=-roe}
+{isoline watch remove MSFT}` },
+    tui: { cmd: 'isoline tui', out: `{pip install "isoline[tui]"}
+
+Modes: scan, valuation, compare, screen,
+peers, watchlist
+Ctrl+K opens the command palette` },
+    powerbi: { cmd: 'isoline powerbi INFY.NS TCS.NS', out: `{isoline powerbi INFY.NS TCS.NS}
+  {--export portfolio.csv}
+{isoline powerbi --tickers INFY.NS TCS.NS}
+  {--export flags.csv --flags}` },
+    serve: { cmd: 'isoline serve', out: `{pip install "isoline[mcp]"}
+
+Tools: scan, compare, peers, history,
+red_flags, screen, statements, value, reverse` },
+    cache: { cmd: 'isoline cache info', out: `{isoline cache clear}
+{isoline scan AAPL --refresh --no-report}` }
+  };
+  const term = $('#term'), note = $('#term-note'), cmds = $$('#cmds button'); let turn = 0, current = '';
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const dress = s => esc(s).replace(/\{([^}]*)\}/g, '<b>$1</b>').replace(/\[\[([^\]]*)\]\]/g, '<i>$1</i>');
+  function show(k, type) {
+    const o = OUT[k], me = ++turn; current = cmds.find(b => b.dataset.k === k).querySelector('code').textContent;
+    cmds.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+    note.textContent = o.real ? 'Real output for a synthetic company, shortened' : 'More ways to run it, from the CLI reference';
+    const lines = o.out.split('\n'), head = n => `$ <b>${esc(o.cmd.slice(0, n))}</b>`;
+    if (!type || still) { term.innerHTML = head(1e3) + '\n\n' + lines.map(dress).join('\n') + '\n\n$ <span class="caret"></span>'; return; }
+    let n = 0, l = 0;
+    (function step() {
+      if (me !== turn) return;
+      if (n < o.cmd.length) { n += 2; term.innerHTML = head(n) + '<span class="caret"></span>'; return setTimeout(step, 22); }
+      l++; term.innerHTML = head(1e3) + '\n\n' + lines.slice(0, l).map(dress).join('\n') + (l >= lines.length ? '\n\n$ <span class="caret"></span>' : '');
+      if (l < lines.length) setTimeout(step, 28);
     })();
   }
-  $$('.term-tab', tabs).forEach((t, i) => {
-    t.addEventListener('click', () => show(i, true));
-    t.addEventListener('keydown', e => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault();
-      const n = (i + d + CMDS.length) % CMDS.length; $$('.term-tab', tabs)[n].focus(); show(n, true);
-    });
-  });
-  show(0, false);
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { if (run === 1) show(0, true); o.disconnect(); } }, { threshold: .4 }).observe(out);
+  cmds.forEach(b => b.addEventListener('click', () => { show(b.dataset.k, true); if (W < 861) $('.term').scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }));
+  show('scan', false);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { if (turn === 1) show('scan', true); o.disconnect(); } }, { threshold: .35 }).observe(term);
 
-  /* ---------- magnetic buttons ---------- */
-  if (!still && matchMedia('(pointer: fine)').matches) $$('.magnet').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .25).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .35).toFixed(1)}px)`; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
+  /* -------------------------------------------------------------------- copy */
+  const toast = $('#toast'); let toastTimer;
+  const say = s => { toast.textContent = s; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 1700); };
+  function copy(text, btn) {
+    const u = $('use', btn), done = () => { say('Copied'); if (u) { u.setAttribute('href', '#i-check'); setTimeout(() => u.setAttribute('href', '#i-copy'), 1700); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => say('Copy was blocked: ' + text)); else say('Copy this: ' + text);
+  }
+  $$('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy, b)));
+  $('#term-copy').addEventListener('click', e => copy(current, e.currentTarget));
+
+  /* ------------------------------------------------------------------- start */
+  let queued = false;
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(t => { queued = false; frame(t); }); } };
+  new ResizeObserver(() => { measure(); if (still) request(); }).observe(body);
+  addEventListener('resize', () => { measure(); if (still) request(); });
+  if (document.fonts) document.fonts.ready.then(() => { measure(); if (still) request(); });
+  measure();
+  if (scrollY > vh * .5) t0 = -1e4;                   // arriving mid-page: skip the opening
+  if (still) { addEventListener('scroll', request, { passive: true }); request(); }
+  else (function loop(t) { frame(t); requestAnimationFrame(loop); })(performance.now());
 })();
 </script>
 </body>

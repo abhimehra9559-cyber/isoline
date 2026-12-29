@@ -46,6 +46,20 @@ def test_website_version_label_matches_package() -> None:
     page = (Path(__file__).parents[1] / "website" / "index.html").read_text(encoding="utf-8")
     labels = set(re.findall(r"\bv(\d+\.\d+\.\d+)\b", page))
     assert labels == {__version__}, f"website shows {labels}, package is {__version__}"
+    assert f'"softwareVersion":"{__version__}"' in page
+
+
+def test_website_lists_every_command() -> None:
+    import re
+    from pathlib import Path
+
+    from typer.main import get_command
+
+    from isoline.cli.app import app
+
+    page = (Path(__file__).parents[1] / "website" / "index.html").read_text(encoding="utf-8")
+    commands = {name for name, cmd in get_command(app).commands.items() if not cmd.hidden}
+    assert set(re.findall(r'data-k="([a-z]+)"', page)) == commands
 
 
 def test_every_cli_command_is_documented() -> None:
